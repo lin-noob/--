@@ -1,0 +1,3 @@
+@mixin pxtopx ($name, $px){
+	#{$name} : round($px / 2) * 1px;
+}

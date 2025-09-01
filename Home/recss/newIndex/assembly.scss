@@ -1,0 +1,1445 @@
+@import "base-grid.css";
+
+html,
+button,
+input,
+select,
+textarea,
+.pure-g [class*="pure-u"] {
+  font-family: "ebrima", "Helvetica Neue", Helvetica, Arial, "Hiragino Sans GB",
+    "Hiragino Sans GB W3", "Microsoft YaHei UI", "Microsoft YaHei",
+    "WenQuanYi Micro Hei", sans-serif;
+}
+
+$green: #00936d;
+$btn-bg-hover: #077357;
+.assembly-container {
+  width: 100%;
+  background: #f5f5f6;
+  padding: 20px;
+  .border-red {
+    border-color: #ff702b !important;
+  }
+  select::-ms-expand {
+    display: none;
+  }
+  select {
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    background: url(./../../images/arrow_select_1.png) right center no-repeat
+      transparent;
+    padding-right: 20px !important;
+  }
+  input[type="text"],
+  select,
+  textarea {
+    border: 1px solid #e6e6e6;
+    outline: none;
+    padding: 0 8px;
+    &:focus {
+      border-color: #a9a9a9;
+    }
+  }
+  .assembly-quote-alert {
+    position: relative;
+    padding: 10px 10px 10px 110px;
+    background: url(./../../images/assembly/assembly_quote_success.png) left
+      center no-repeat;
+    h1 {
+      margin: 0 0 10px 0;
+      color: #000;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    p {
+      span {
+        color: #ff702b;
+      }
+    }
+    a.continue-link {
+      display: block;
+      right: 0;
+      position: absolute;
+      top: 24px;
+      padding: 6px 10px;
+      color: #fff;
+      background: $green;
+      &:hover {
+        background: darken($green, 1.9);
+      }
+    }
+  }
+  .assembly-box {
+    background: #fff;
+    width: 895px;
+    transition: width 0.4s ease;
+  }
+  .timeline-box {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 10px 0 30px 0 !important;
+    background: #f5f5f6;
+    border: 0;
+  }
+  .assembly-process {
+    overflow: hidden;
+    width: 100%;
+    height: 50px;
+    margin: 0 auto;
+    li {
+      width: 25%;
+      float: left;
+      text-align: center;
+      position: relative;
+      color: #3a3e3a;
+      line-height: 75px;
+      .line {
+        display: block;
+        width: 100%;
+        height: 2px;
+        top: 10px;
+        right: 0;
+      }
+      .cycle {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d7d7d7;
+        top: 7px;
+        right: 50%;
+      }
+      .line,
+      .cycle {
+        background: #d7d7d7;
+        position: absolute;
+      }
+      &.active {
+        color: $green;
+        .line,
+        .cycle {
+          background: #1eaf83;
+        }
+      }
+    }
+  }
+  .fixedbox {
+    position: fixed !important;
+    top: 0;
+    right: 352px;
+  }
+  .quote-shop {
+    position: absolute;
+    width: auto;
+    right: 0;
+    top: 0;
+    .shop {
+      width: 284px;
+      padding: 0 0 30px;
+      background-color: #fff;
+      h2 {
+        font-size: 16px;
+        color: #474747;
+        border-bottom: 1px solid #dddddd;
+        margin: 0;
+        line-height: 42px;
+        padding: 0 19px;
+        a {
+          float: right;
+          font-size: 14px;
+          color: $green;
+        }
+      }
+    }
+    .upload-block {
+      padding: 20px 20px 0;
+    }
+
+    .quote-upload-file {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 40px;
+      border: 1px dashed $green;
+      margin-bottom: 20px;
+      cursor: pointer;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      input[type="file"],
+      .upload-text,
+      .progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+      }
+      input[type="file"] {
+        opacity: 0;
+        z-index: 1;
+        cursor: pointer;
+      }
+      .progress-bar {
+        background-color: $green;
+        height: 100%;
+        transition: width 0.6s;
+      }
+      .progress {
+        border-radius: 0;
+        opacity: 0;
+      }
+      svg {
+        margin-right: 8px;
+        width: 22px;
+        height: 22px;
+      }
+      .upload-text {
+        font-size: 14px;
+        color: #9f9f9f;
+        display: flex;
+        align-items: center;
+        .svg-upload {
+          color: #9f9f9f;
+          display: inline-block;
+          vertical-align: middle;
+          position: absolute;
+          left: 20%;
+        }
+        .svg-file {
+          color: #fff;
+          display: none;
+          vertical-align: middle;
+        }
+        .remove-btn {
+          color: #fff;
+          display: none;
+          position: absolute;
+          right: 0%;
+          top: 9px;
+        }
+        .success-text {
+          display: none;
+          max-width: 45%;
+          vertical-align: middle;
+          margin-left: 36%;
+        }
+        .text-truncate {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .texts {
+          display: inline-block;
+          margin-left: 36%;
+        }
+        .text-danger {
+          position: absolute;
+          top: 9px;
+          left: 32%;
+        }
+      }
+      &.uploading {
+        .progress {
+          opacity: 1;
+        }
+        .svg-upload {
+          color: #fff;
+        }
+        .success-text {
+          opacity: 0;
+        }
+        .texts {
+          display: none;
+        }
+        .upload-text {
+          display: none;
+        }
+      }
+      &.ok {
+        .progress {
+          opacity: 1;
+        }
+        .upload-text {
+          opacity: 1;
+          z-index: 2;
+          color: #fff;
+        }
+        .success-text {
+          display: inline-block;
+        }
+        .texts {
+          display: none;
+        }
+        .svg-upload {
+          color: #9f9f9f;
+          display: none;
+        }
+        .svg-file {
+          color: #fff;
+          display: inline-block;
+          position: absolute;
+          left: 20%;
+        }
+        .remove-btn {
+          display: block;
+        }
+        .svg-remove {
+          position: absolute;
+          right: 5%;
+        }
+      }
+    }
+    .upload-tip {
+      color: #bbbbbb;
+      font-size: 13px;
+      margin-left: 20px;
+    }
+  }
+  .add {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e6e6e6;
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+    line-height: 32px;
+    font-size: 20px;
+    color: #ababab;
+    &:hover {
+      background: $green;
+      color: #fff;
+      border-color: $green;
+    }
+    &.other {
+      height: 32px;
+    }
+  }
+  .fetch-loading {
+    text-align: center;
+    height: 500px;
+    line-height: 300px;
+  }
+  .assembly-box {
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      color: #474747;
+      font-weight: 600;
+      margin: 0;
+      line-height: 42px;
+      text-align: left;
+      margin: 0;
+      border-bottom: 1px solid #ebecec;
+      padding: 0 30px;
+    }
+    form {
+      height: auto;
+    }
+    .body-form {
+      h2 {
+        margin: 30px 0;
+        font-size: 18px;
+        color: #000;
+        font-weight: 600;
+        width: 160px;
+        text-align: right;
+        color: #042605;
+        position: relative;
+        padding-right: 10px;
+        span {
+          position: absolute;
+          left: 180px;
+          top: 4px;
+          color: #888;
+          font-size: 13px;
+          text-align: left;
+          font-weight: 400;
+          width: 770px;
+          line-height: 1.4rem;
+        }
+      }
+      .pcb-body {
+        height: 960px;
+        padding-bottom: 40px;
+        overflow: hidden;
+        &.more {
+          height: auto;
+        }
+      }
+      .option-body {
+        padding: 0 20px;
+        padding-bottom: 40px;
+        position: relative;
+      }
+      label {
+        float: left;
+        display: block;
+        height: 32px;
+        position: relative;
+        cursor: pointer;
+        text-overflow: ellipsis;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        &.long-word {
+          line-height: 16px;
+        }
+        span {
+          position: absolute;
+          right: 14px;
+          top: 11px;
+          display: block;
+          background: url(./../../images/assembly/option-tips.png) center center
+            no-repeat;
+          width: 14px;
+          height: 14px;
+        }
+      }
+
+      .templete {
+        color: $green;
+        text-decoration: none;
+      }
+    }
+    .assembly-description {
+      color: #666666;
+      background: #fff;
+      margin: 15px 20px 15px;
+      font-size: 14px;
+      line-height: 17px;
+      padding: 10px;
+      background: #f9fafb;
+      a {
+        color: $green;
+      }
+    }
+  }
+  .upload-body {
+    .ipt {
+      overflow: hidden;
+    }
+    .fake-box {
+      float: left;
+      position: relative;
+      cursor: pointer;
+      input[type="file"] {
+        opacity: 0;
+        width: 100%;
+        height: 38px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        cursor: pointer;
+      }
+      input[type="text"] {
+        width: 100%;
+      }
+      .file-btn {
+        height: 36px;
+        width: 36px;
+        text-align: center;
+        line-height: 36px;
+        right: 1px;
+        top: 1px;
+        position: absolute;
+        color: #000;
+        font-size: 26px;
+        z-index: 1;
+        border-left: 1px solid #e6e6e6;
+        &.ok {
+          background: url(./../../images/newIndex/assembly-upload-ok.png) center
+            center no-repeat;
+        }
+        &.false {
+          background: url(./../../images/newIndex/assembly-upload-false.png)
+            center center no-repeat;
+        }
+      }
+      .remove {
+        display: block;
+        width: 38px;
+        height: 38px;
+        right: -44px;
+        top: 0;
+        position: absolute;
+        text-align: center;
+        line-height: 34px;
+        font-size: 20px;
+        color: #888;
+        transform: rotate(45deg);
+      }
+      .add-upload-ipt {
+        display: block;
+        height: 38px;
+        line-height: 34px;
+        float: right;
+        padding: 0 20px;
+        color: #3a3a3a;
+        border: 1px solid #ddd;
+        &:hover {
+          border-color: $green;
+          background: $green;
+          color: #fff;
+        }
+      }
+    }
+  }
+  .submit-box {
+    padding: 0 20px;
+  }
+  .submit-quote {
+    border: none;
+    height: 44px;
+    position: relative;
+    outline: none;
+    line-height: 44px;
+    display: block;
+    background: #00936d;
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    margin: 0 auto;
+    width: 100%;
+    &:hover {
+      background: $btn-bg-hover;
+    }
+    i {
+      display: block;
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      right: 105px;
+      top: 16px;
+      background: url(./../../images/load/add_cart_btn_loading.gif) center
+        center no-repeat;
+    }
+    &.disabled {
+      background: #bfbfbf !important;
+    }
+  }
+
+  .option-tips {
+    position: absolute;
+    top: 0;
+    left: 150px;
+    z-index: 10;
+    padding: 12px;
+    background: #fff;
+    color: #333;
+    max-width: 400px;
+    border-radius: 3px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .moreoption-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+    z-index: 2;
+    color: #555;
+    i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background: url(./../../images/slide_plus.png) -14px 0 no-repeat;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+      margin-left: 8px;
+    }
+    &.more {
+      i {
+        background-position: 0 0;
+        top: 1px;
+      }
+    }
+    &:hover {
+      color: #aaa;
+    }
+  }
+  .option {
+    position: relative;
+  }
+  .ipt {
+    margin-bottom: 15px;
+    label {
+      width: 160px;
+      text-align: right;
+      display: inline-block;
+      padding-right: 30px;
+      em {
+        font-style: normal;
+        font-size: 18px;
+      }
+    }
+    input,
+    select {
+      height: 38px;
+      line-height: 38px;
+      width: 50%;
+    }
+    &.other {
+      input,
+      select {
+        height: 32px;
+        line-height: 32px;
+      }
+    }
+    em:after {
+      content: "*";
+      color: #ff4400;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    &.pure-u-1-1 {
+      input {
+        width: 705px;
+      }
+      select {
+        width: 705px;
+      }
+    }
+    &.qty {
+      .qty-box {
+        width: 64px;
+        display: inline-block;
+        margin-right: 10px;
+        position: relative;
+        &:last-child {
+          margin-right: 0;
+        }
+        input {
+          width: 100%;
+          &:hover + i.remove,
+          &:focus + i.remove {
+            display: block;
+          }
+        }
+        i.remove {
+          position: absolute;
+          top: 0;
+          right: 0;
+          height: 38px;
+          width: 24px;
+          font-style: normal;
+          cursor: pointer;
+          display: none;
+          background: url(./../../images/close1.png) center center no-repeat;
+          &:hover {
+            display: block;
+          }
+          &.other {
+            height: 32px;
+          }
+        }
+      }
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .user-infobox {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-top: 20px;
+    .pure-u-1-1 {
+      width: 100%;
+      margin-bottom: 10px;
+      select,
+      input {
+        width: 65%;
+      }
+      label {
+        width: 77px !important;
+        padding-right: 9px;
+        em::after {
+          margin-right: 0;
+        }
+      }
+    }
+  }
+
+  .option-box {
+    float: left;
+    width: 75%;
+    overflow: hidden;
+    .other-input {
+      width: 60px !important;
+      border: 1px solid #e6e6e6;
+      padding: 0 10px;
+      outline: none;
+      position: relative;
+      left: -8px;
+    }
+    .other-div {
+      float: left;
+      height: 32px;
+      line-height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      position: relative;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      span {
+        color: #aaa;
+      }
+    }
+    input {
+      height: 32px;
+      line-height: 32px;
+      &.error-option {
+        border-color: #ff4400;
+      }
+    }
+    .board {
+      width: 120px;
+      float: left;
+      position: relative;
+      &.text {
+        width: 40px;
+        line-height: 34px;
+        text-align: center;
+      }
+      input {
+        width: 100% !important;
+        &.disable {
+          background: #eaeaea;
+          cursor: not-allowed;
+        }
+      }
+      .board-unit {
+        position: absolute;
+        right: 1px;
+        top: 1px;
+        display: block;
+        width: 32px;
+        height: 30px;
+        line-height: 28px;
+        font-style: normal;
+        text-align: center;
+        color: #aaa;
+      }
+    }
+    .unit-tips {
+      float: left;
+      color: #d4d4d4;
+      height: 32px;
+      line-height: 30px;
+      margin-left: 20px;
+    }
+    &.inputs {
+      input {
+        width: 240px;
+      }
+    }
+    .option-child {
+      float: left;
+      height: 32px;
+      line-height: 32px;
+      min-width: 32px;
+      border: 1px solid #e6e6e6;
+      color: #666;
+      text-align: center;
+      padding: 0 8px;
+      position: relative;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      &.active,
+      &.chose,
+      &:hover {
+        border-color: $green;
+        color: $green;
+        &:after {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          border: 1px solid $green;
+        }
+      }
+      &.disable {
+        border-color: #eaeaea;
+        background: #eaeaea;
+        cursor: not-allowed;
+        color: #b5b5b5;
+        &:after {
+          border: none;
+        }
+      }
+      &.active {
+        background: url(./../../images/assembly/option-chose.png) no-repeat
+          right bottom;
+      }
+    }
+    .color {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      position: relative;
+      top: 0px;
+      left: 0;
+      margin-right: 4px;
+      &.Black {
+        background: #000;
+      }
+      &.Green {
+        background: #093;
+      }
+      &.Blue {
+        background: #03c;
+      }
+      &.Red {
+        background: red;
+      }
+      &.White {
+        background: #f2f2f2;
+      }
+      &.Yellow {
+        background: #ff0;
+      }
+      &.None {
+        background: transparent;
+        display: none;
+      }
+    }
+    &.active {
+      .check-dom {
+        border-color: $green;
+      }
+      .border {
+        border-color: $green;
+        background: url(./../images/option-selected.svg) no-repeat right bottom;
+        background-size: 14px 14px;
+      }
+    }
+    &:hover {
+      .check-dom {
+        border-color: $green;
+      }
+    }
+    &.disabled {
+      color: #b1b1b1;
+      .border {
+        border-color: transparent;
+        background: none;
+      }
+      .check-dom {
+        border-color: #eaeaea;
+        background: #eaeaea;
+        cursor: not-allowed;
+      }
+    }
+    &.width70 {
+      width: 70px;
+    }
+  }
+  .pagination {
+    margin: 20px auto;
+    text-align: center;
+    a {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 3px;
+      text-align: center;
+      font-size: 13px;
+      background: #fff;
+      color: #666;
+      &.active {
+        background: $green;
+        color: #fff;
+      }
+      &:hover {
+        background: $green;
+        color: #fff;
+      }
+      &.dotted {
+        background: none;
+        cursor: default;
+        &:hover {
+          color: #666;
+          background: none;
+        }
+      }
+    }
+  }
+}
+
+.assembly-details-container {
+  width: 100%;
+  background: #f5f5f6;
+  padding: 20px;
+  .assembly-details-box {
+    width: 1200px;
+    background: #fff;
+    margin: auto;
+    overflow: hidden;
+    padding: 16px 40px;
+    font-size: 14px;
+    color: #666;
+    font-family: "ebrima";
+    margin-bottom: 20px;
+    .quote-name-box {
+      padding: 16px 0 26px;
+      border-bottom: 1px solid #d9d9dc;
+      color: #333333;
+    }
+    .details-note {
+      font-size: 16px;
+      color: #666;
+      font-weight: 600;
+      padding-bottom: 20px;
+    }
+    .details-notice {
+      font-size: 14px;
+      line-height: 1.7em;
+      margin-bottom: 20px;
+      width: 100%;
+      float: left;
+      word-break: break-word;
+      overflow: hidden;
+      color: #959595;
+    }
+    caption {
+      font-size: 16px;
+      color: #666;
+      padding: 20px 0 30px;
+      font-weight: 600;
+      span {
+        display: inline-block;
+        color: #fff;
+        background: #ddd;
+        border-radius: 2px;
+        padding: 1px 5px;
+        font-size: 13px;
+        font-weight: 400;
+      }
+    }
+    table.details-table {
+      width: 96%;
+      margin: 0 auto 20px;
+      text-align: left;
+      margin-bottom: 35px;
+      table-layout: fixed;
+      margin-bottom: 50px;
+      caption {
+        text-align: left;
+      }
+      tr td {
+        color: #666;
+        padding: 10px 0;
+        border: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-wrap: break-word;
+        &:nth-child(odd) {
+          color: #b6b6b6;
+        }
+      }
+      &.bg {
+        border: 1px solid #dddddd;
+        width: 100%;
+        caption {
+          padding: 0 0 20px 0;
+        }
+        tr {
+          &:nth-child(even) {
+            background: #f2f2f2;
+          }
+          th {
+            padding: 10px;
+            border-right: 1px solid #dddddd;
+            border-bottom: 1px solid #dddddd;
+            font-weight: 400;
+            text-align: left;
+          }
+          td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dddddd;
+            border-right: 1px solid #dddddd;
+            &:nth-child(odd) {
+              color: #666;
+            }
+          }
+        }
+      }
+    }
+    h2 {
+      margin: 0 0 20px 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .details-tip {
+      padding: 8px 20px;
+      background: #fffaed;
+      color: #ff4400;
+      font-size: 14px;
+    }
+    .clo {
+      color: #949494;
+    }
+  }
+  .assembly-details-box-head {
+    width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 16px 40px;
+    font-size: 14px;
+    color: #666;
+    background: #ffffff;
+    margin-bottom: 20px;
+    .row {
+      line-height: 40px;
+    }
+    .order-reoder-btn {
+      height: 38px;
+      display: inline-block;
+      line-height: 40px;
+      width: 158px;
+      border: 1px solid rgba(221, 221, 221, 1);
+      color: #666666;
+      font-weight: bold;
+      transition: 0.5s;
+      border-radius: 5px;
+      &:hover {
+        background: $btn-bg-hover;
+        color: #ffffff;
+      }
+    }
+  }
+  .assembly-fake-table {
+    width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    font-family: "ebrima";
+
+    .table-head {
+      overflow: hidden;
+      height: 60px;
+      line-height: 60px;
+      background: #e3e3e3;
+      margin-bottom: 10px;
+      div {
+        float: left;
+        width: 16%;
+        padding: 0 25px;
+        text-align: center;
+        color: #000;
+        font-size: 16px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        &.a {
+          text-align: left;
+          width: 20%;
+        }
+      }
+    }
+    .table-body {
+      .no-content {
+        width: 100%;
+        height: 300px;
+        line-height: 300px;
+        text-align: center;
+        font-size: 20px;
+        background: #fff;
+        color: #ccc;
+        margin-bottom: 200px;
+      }
+      .table-tr {
+        height: 50px;
+        line-height: 50px;
+        font-size: 14px;
+        color: #333;
+        overflow: hidden;
+        background: #f7f9f6;
+        padding: 0 15px 15px;
+        div {
+          float: left;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          &.a,
+          &.b,
+          &.c,
+          &.d,
+          &.e {
+            text-align: center;
+            width: 16%;
+            padding: 0 25px;
+          }
+          &.e {
+            display: flex;
+            justify-content: space-around;
+          }
+          &.a {
+            width: 20%;
+            text-align: left;
+          }
+          &.red {
+            color: #ff702b;
+          }
+          a {
+            color: #2ac983;
+            &.re {
+              color: #ff702b;
+              margin-left: 25px;
+            }
+          }
+        }
+      }
+      .table-list {
+        background: #fff;
+        height: 100px;
+        line-height: 100px;
+        margin-bottom: 10px;
+      }
+    }
+    .pcbtable {
+      .price-infos {
+        dd {
+          display: inline-block;
+          width: 16%;
+          span {
+            display: inline;
+          }
+        }
+        .sub {
+          border: 0;
+          padding-top: 0;
+          width: 200px;
+        }
+      }
+    }
+    &.details {
+      width: 100%;
+      .table-head {
+        background: #fff;
+        font-family: "ebrima";
+        div {
+          font-size: 14px;
+          width: 25%;
+        }
+      }
+      .table-body {
+        font-family: "ebrima";
+        font-size: 16px;
+        .table-tr {
+          box-shadow: none;
+          cursor: pointer;
+          border: 1px solid #f2f2f2;
+          div {
+            position: relative;
+          }
+
+          .fail {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 40px;
+            height: 20px;
+            line-height: 20px;
+            width: 62px;
+            color: #ff702b;
+            background: #fffaed;
+            border-radius: 2px;
+          }
+          .cart-btn {
+            height: 30px;
+            width: 100px;
+            line-height: 30px;
+            text-align: center;
+            display: inline-block;
+            background: #e4e4e4;
+            color: #fff;
+            border-radius: 5px;
+            transition: 0.5s;
+            &.active {
+              background: $green;
+              &:hover {
+                background: $btn-bg-hover;
+              }
+            }
+          }
+          .switch-arrow {
+            width: 25px;
+            height: 18px;
+            background: url(./../../images/new-cart-arrow.png) 0 3px no-repeat;
+            display: inline-block;
+          }
+          .price-infos {
+            float: none;
+            width: 100%;
+            background: #fff;
+            .tip-box {
+              float: none;
+              width: 100%;
+              line-height: 1em;
+              padding: 0 0;
+              text-align: left;
+              font-size: 14px;
+              .infos-tip:first-child {
+                border-top: 1px solid #eee;
+                padding: 10px 15px 0 15px;
+              }
+              .infos-tip:last-child {
+                padding: 0 15px 10px 15px;
+              }
+            }
+            .infos-tip {
+              float: none;
+              width: 100%;
+              line-height: 1.4em;
+              padding: 10px 15px;
+              text-align: left;
+              font-size: 14px;
+              .cloum {
+                width: 35%;
+                display: inline-block;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                white-space: nowrap;
+              }
+            }
+          }
+          &.open {
+            height: auto;
+            .switch-arrow {
+              background-position: -25px 3px;
+            }
+          }
+        }
+      }
+
+      dl {
+        width: 33.3333%;
+        float: left;
+        text-align: left;
+        padding-left: 20px;
+        dt {
+          font-weight: 600;
+          margin: 20px 0;
+        }
+        dd {
+          margin: 15px 0;
+          span {
+            color: #b6b6b6;
+            padding-right: 5px;
+            display: inline-block;
+            width: 180px;
+          }
+          &.line {
+            height: 1px;
+            width: 80%;
+            background-color: #eee;
+            margin-bottom: 0;
+          }
+          &.sub {
+            padding-top: 10px;
+            border-top: 1px solid #f2f2f2;
+            color: #ff702b;
+            width: 95%;
+            i {
+              font-size: 15px;
+              color: #666;
+              text-decoration: line-through;
+              font-style: normal;
+              padding: 0 10px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.modal-mask {
+  position: fixed;
+  z-index: -9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: table;
+  transition: opacity 0.3s ease;
+  font-family: embria;
+  opacity: 0;
+  .modal-wrapper {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 0 20px 120px 20px;
+  }
+  .modal-container {
+    position: relative;
+    transform: scale(1.1);
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 30px;
+    background-color: #fff;
+    font-size: 14px;
+    box-shadow: 0 3px 55px rgba(0, 0, 0, 0.18);
+    transition: all 0.3s ease;
+  }
+  h3 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+  }
+  .modal-body {
+    margin: 20px 0 20px 50px;
+    position: relative;
+    .modal-ico {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: -50px;
+      width: 30px;
+      height: 30px;
+      background: url(./../../images/newIndex/assembly-upload-ok1.png) 0 0
+        no-repeat;
+    }
+  }
+  .modal-footer {
+    overflow: hidden;
+  }
+  .modal-default-btn {
+    float: right;
+    background-color: darken($green, 1.9);
+    border: none;
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 2px;
+    outline: none;
+    margin-left: 10px;
+    &:hover {
+      background-color: $green;
+    }
+    &.cancel {
+      background: #ddd;
+      &:hover {
+        background: #eee;
+      }
+    }
+  }
+  .modal-default-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    outline: none;
+    width: 18px;
+    height: 18px;
+    background: #fff url(./../../images/message_remove_btn.png) 0 0 no-repeat;
+    &:hover {
+      background-position: 0 -83px;
+    }
+  }
+  &.active {
+    opacity: 1;
+    z-index: 9999;
+    .modal-container {
+      transform: scale(1);
+    }
+  }
+  &.err {
+    .modal-body {
+      .modal-ico {
+        background: url(./../../images/newIndex/assembly-upload-false1.png) 0 0
+          no-repeat;
+      }
+    }
+    .modal-footer {
+      display: none;
+    }
+    .modal-default-close {
+      display: none;
+    }
+  }
+}
+
+#small-screen-box.isSmallScreen {
+  margin: 0 20px;
+  @media (max-width: 1600px) {
+    .assembly-box {
+      width: 100%;
+    }
+    .quote-shop {
+      right: -305px;
+    }
+    .fixedbox {
+      right: 0;
+    }
+  }
+  @media (max-width: 1290px) {
+    .quo-box {
+      min-width: 95%;
+      .pcb-option,
+      .nice-select {
+        width: 72%;
+      }
+    }
+    .ipt label {
+      width: 120px;
+    }
+    .check-box {
+      .col-20 {
+        width: 25%;
+      }
+    }
+  }
+  @media (max-width: 975px) {
+    .quo-box {
+      min-width: 100%;
+      .pcb-option,
+      .nice-select {
+        width: 60%;
+      }
+    }
+    .check-box {
+      .col-20 {
+        width: 33%;
+      }
+    }
+  }
+}
+
+.no-confirm {
+  position: absolute;
+  line-height: 1em;
+  width: 220px;
+  top: 0;
+  left: 0;
+  &:before {
+    border: 4px solid transparent;
+    border-top-color: #3a3a3a;
+    display: block;
+    width: 1px;
+    height: 1px;
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 49%;
+  }
+  &-inner {
+    background: #3a3e3a;
+    padding: 12px 20px;
+    color: #fff;
+    width: 100%;
+  }
+}

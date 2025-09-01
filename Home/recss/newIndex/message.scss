@@ -1,0 +1,137 @@
+.main {padding-top: 10px;}
+.wrap .top {padding:2% 0% 1% 0%;}
+.message-container { width: 1000px;  margin-bottom:100px;
+	&-main {}
+	&-top { position:relative; 
+		h3 {font-size: 18px; color:#565656; height: 54px; line-height: 54px; margin: 0; border-bottom: 6px solid #f1f1f1;}
+		.new-message-btn { display: block; width:140px; height:30px; line-height:30px; text-align:center; color:#fff; border-radius: 20px; background:#2baf75;position:absolute; top:10px; right:0px;
+			&:hover { background:#25a66d;}
+		}
+	}
+	&-box { padding: 25px 0;
+		&-list { border: 1px solid #e7e7e7; overflow: hidden; box-shadow: 0 3px 5px rgba(0, 0, 0, .08); width: 992px; margin: 0 auto 20px;
+			&:hover {border-color:#d1d1d1;}
+		}
+		&-main { padding: 28px 50px; font-size:14px; overflow:hidden; position:relative; height:59px;
+			.message-name { margin: 0 0 10px; color:#2baf75;font-size:14px; font-weight:400; }
+			.message-time-code { color:#8a8a8a; margin-bottom:0;}
+			.message-status { color:#BBB; margin-bottom:0;}
+			.message-list-link {
+				.message-title { font-weight:400; font-size:16px; margin:0 0 10px; color:#2baf75; height: 17px; overflow:hidden;}
+				.message-content {color:#8a8a8a; line-height:1.2em; margin-bottom:0; height:32px; }
+			}
+			.message-list-remove {display:block;width:40px; height:40px; margin: 0 auto; background:url(../../images/message_remove_btn.png) right 22px no-repeat;
+				&:hover {background-position:right -61px;}
+			}
+			.float {float:left; position:relative;}
+			.clum1 { width: 190px;}
+			.clum2 { width: 640px;}
+			.clum3 { width: 62px;}
+
+			.remove-mask {position: absolute;top: 0;left: 0;width: 100%;height: 59px;line-height: 59px;padding: 28px 0;background: rgba(49, 49, 49, 0.8);color: #FFF;
+    			p {font-size: 16px;text-indent: 50px;}
+    			a {position: absolute;cursor: pointer; top: 44px;display: block;color: #fff; width: 80px;text-align: center;height: 30px;line-height: 30px;border-radius: 2px;}
+    			a.remove-confirm {background: #2BAF75; right: 120px; &:hover{background:#229C66;}}
+    			a.remove-cancel {background: #B7B7B7; right: 20px; &:hover{background:#ABABAB;}}
+    		}
+		}
+		&-list.new-notice { background:#fbfaf3;
+			.message-name, .message-list-link .message-title{font-weight:600;}
+			.message-list-link .message-title { text-deriction: underline;}
+		}
+	}
+	.message-list-load {height:300px; background: url(../../images/load/quo_load_25.gif) center center no-repeat;}
+	.message-list-loadmore {display:none; height: 40px; line-height:40px; text-align:center; margin-top:30px;
+		a { color:#b2b2b2;
+			&:hover {color:#2baf75;}
+		}
+		&-ui {height: 40px; background: url(../../images/load/quote_product.gif) center center no-repeat;}
+	}
+	
+	
+	.message-top-info { padding-bottom:65px; position:relative;
+		&.pb30 {padding-bottom:0;}
+		h4 { height:70px; line-height:70px; color:#565656; font-size:16px; border-bottom: 1px solid #cfcfcf; margin:0; font-weight:400; position:relative;
+			b {display:inline-block; width:92%;}
+			.status-label {font-size:14px; color:#bbb; position: absolute; right:0;top: 25px; border-radius: 5px;background: #f2f2f2; height: 20px;line-height: 20px;
+			padding: 0 8px;}
+		}
+		.message-submit-status {height:32px;display:none; line-height:32px; text-align:center; font-size:16px; position:absolute; top: 70px; left:0; width:100%; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
+			&.success {background:#e9ffe8; color:#2baf75; border-color:#6ac79e;}
+			&.failed {background:#ffd7d7; color:#cd6969; border-color:#ff9292;}
+		}
+	}
+	.message-contact-box, .message-container-box {display:none;}
+	.message-list-empty {height: 200px; line-height: 200px; text-align: center; color: #C5C5C5; background: #eee; font-size: 16px;}
+	.message-contact-form {overflow:hidden;
+		.mb35 {margin-bottom:35px;}
+		.form-compont {font-size:14px; overflow:hidden;
+			label {width:75px; text-align:left; font-weight:400; color:#565656; height:36px; line-height:36px;display:block; float:left;}
+			.ipt {float:left; width: 925px;}
+			input[type="text"] , select {height:34px;line-height:34px; width:903px; padding: 0 10px 0;}
+			textarea {width:882px; height:110px; padding: 20px;resize: none;}
+			input[type="text"], select, textarea {border:1px solid #d2d2d2; background:#fffefa;  color:#6d6d6d; outline:none;}
+		}
+		.half {overflow:hidden;
+			.form-compont {width:50%; float:left;
+				.ipt { width:318px;}
+				input , select {width:296px;}
+			}
+		}
+		.message-upload { padding-bottom: 30px; margin-top: 5px;
+			.message-upload-file-name {position: relative;
+				.text{ height: 40px; line-height:40px; padding: 0 25px; background:#f8f8f8; font-size:14px; color:#565656;}
+				.upload-limit-type {color:#aeaeae; padding-left:25px;position:absolute; left:0; top: 50px;}
+				a {position:absolute; top:0; right:10px;}
+			}
+			.uploadify {
+			    right: 0 !important;
+			    top: 0 !important;
+			    left:inherit;
+			    .uploadify-button {
+			    	top:0 !important;
+			    	border:none;
+			    	font-size: 14px;
+			    }
+			}
+		}
+		.message-submit {text-align:right;
+			&-btn {display: inline-block; width:135px; height:36px; line-height:36px; text-align:center;border-radius:4px; font-size:14px; color:#fff; background:#2baf75;
+				&:hover {background:#23a46b;}
+			}
+		}
+		.ml106 {margin-left:106px;}
+		.pt58 {padding-top:58px;}
+	}
+	.comment-page {
+		.dotted-bb { border-bottom: 1px dotted #c6c6c6;}
+		.message-comment { overflow: hidden; padding: 18px 0; color:#565656;
+			.message-name { margin: 0 0 10px; color:#2baf75;font-size:14px; font-weight:400; }
+			.message-time-code { color:#8a8a8a; margin-bottom:0;}
+			.message-comment-attachment {margin-top:20px;
+				a {display:block; width:100%;}
+			}
+			.message-comment-content {word-break: break-word;}
+			textarea.message-comment-content {word-break: break-word; border:none; resize:none; outline:none; width: 770px; height:100%;overflow:auto; }
+			.reply-textarea { margin-bottom:4px;
+				p {margin-bottom:8px; color:#8a8a8a;}
+				textarea  {width:728px;}
+			}
+			.left {width:230px;}
+			.right {width:770px;}
+			.left, .right {float: left;}
+			.ml230 {margin-left:230px;}
+			.h200 {height:200px;}
+			&.pd10 {padding:10px 0; }
+			.message-upload {padding-bottom: 15px;}
+			.uploadify {
+				top:inherit !important;
+			    bottom: 0 !important;
+			    .uploadify-button {
+			    	top:inherit !important;
+			    	bottom:0 !important;
+			    }
+			}
+		}
+	}
+}

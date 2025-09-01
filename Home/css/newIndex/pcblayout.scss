@@ -1,0 +1,220 @@
+.body-form {
+  padding-top: 48px;
+}
+
+.pcblayout-description {
+  background: #fff;
+  margin: 0 20px 15px 190px;
+  font-size: 14px;
+  line-height: 17px;
+  padding: 0 10px 10px 10px;
+  letter-spacing: 0;
+}
+
+.pcblayout-upload-description {
+  letter-spacing: 0;
+  line-height: 17px;
+  font-size: 14px;
+  margin-left: 190px;
+}
+
+.pcblayout-upload-tip {
+  letter-spacing: 0;
+  color: #000;
+  line-height: 17px;
+  font-size: 16px;
+  margin-left: 190px;
+  margin-top: 48px;
+}
+
+.upload-tip-text {
+  font-weight: 400;
+  font-size: 14px;
+  color: #a2a6a5;
+  line-height: 19px;
+}
+
+.pcblayout-item {
+  display: flex;
+  // align-items: center;
+}
+
+.assembly-container .assembly-box .body-form label {
+  height: fit-content;
+}
+
+.pcblayout-upload {
+  .shop {
+    width: 284px;
+    padding: 0 0 30px;
+    background-color: #fff;
+    h2 {
+      font-size: 16px;
+      color: #474747;
+      border-bottom: 1px solid #dddddd;
+      margin: 0;
+      line-height: 42px;
+      padding: 0 19px;
+      a {
+        float: right;
+        font-size: 14px;
+        color: green;
+      }
+    }
+  }
+
+  .upload-container {
+    width: 648px;
+    padding: 28px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background: #f5f7fa;
+  }
+
+  .upload-block {
+    width: 270px;
+  }
+
+  .quote-upload-file {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 40px;
+    border: 1px dashed green;
+    margin-bottom: 20px;
+    cursor: pointer;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    input[type="file"],
+    .upload-text,
+    .progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+    input[type="file"] {
+      opacity: 0;
+      z-index: 1;
+      cursor: pointer;
+    }
+    .progress-bar {
+      background-color: green;
+      height: 100%;
+      transition: width 0.6s;
+    }
+    .progress {
+      border-radius: 0;
+      opacity: 0;
+    }
+    svg {
+      margin-right: 8px;
+      width: 22px;
+      height: 22px;
+    }
+    .upload-text {
+      font-size: 14px;
+      color: #9f9f9f;
+      display: flex;
+      align-items: center;
+      .svg-upload {
+        color: #9f9f9f;
+        display: inline-block;
+        vertical-align: middle;
+        position: absolute;
+        left: 20%;
+      }
+      .svg-file {
+        color: #fff;
+        display: none;
+        vertical-align: middle;
+      }
+      .remove-btn {
+        color: #fff;
+        display: none;
+        position: absolute;
+        right: 0%;
+        top: 9px;
+      }
+      .success-text {
+        display: none;
+        max-width: 45%;
+        vertical-align: middle;
+        margin-left: 36%;
+      }
+      .text-truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .texts {
+        display: inline-block;
+        margin-left: 36%;
+      }
+      .text-danger {
+        position: absolute;
+        top: 9px;
+        left: 32%;
+      }
+    }
+    &.uploading {
+      .progress {
+        opacity: 1;
+      }
+      .svg-upload {
+        color: #fff;
+      }
+      .success-text {
+        opacity: 0;
+      }
+      .texts {
+        display: none;
+      }
+      .upload-text {
+        display: none;
+      }
+    }
+    &.ok {
+      .progress {
+        opacity: 1;
+      }
+      .upload-text {
+        opacity: 1;
+        z-index: 2;
+        color: #fff;
+      }
+      .success-text {
+        display: inline-block;
+      }
+      .texts {
+        display: none;
+      }
+      .svg-upload {
+        color: #9f9f9f;
+        display: none;
+      }
+      .svg-file {
+        color: #fff;
+        display: inline-block;
+        position: absolute;
+        left: 20%;
+      }
+      .remove-btn {
+        display: block;
+      }
+      .svg-remove {
+        position: absolute;
+        right: 5%;
+      }
+    }
+  }
+  .upload-tip {
+    color: #bbbbbb;
+    font-size: 13px;
+    margin-left: 20px;
+  }
+}

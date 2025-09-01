@@ -1,0 +1,891 @@
+@import url(base-grid.css);
+html, button, input, select, textarea,
+.pure-g [class*="pure-u"] {
+  font-family: "ebrima","Helvetica Neue",Helvetica,Arial,"Hiragino Sans GB","Hiragino Sans GB W3","Microsoft YaHei UI","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif; }
+
+.assembly-container {
+  width: 100%;
+  background: #f6f6f6;
+  padding: 20px;
+  font-family: Arial,sans-serif; }
+  .assembly-container .border-red {
+    border-color: #ff702b !important; }
+  .assembly-container select::-ms-expand {
+    display: none; }
+  .assembly-container select {
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    background: url(./../../images/arrow_select_1.png) right center no-repeat transparent;
+    padding-right: 20px !important; }
+  .assembly-container input[type="text"], .assembly-container select, .assembly-container textarea {
+    border: 1px solid #e6e6e6;
+    outline: none;
+    padding: 0 8px; }
+    .assembly-container input[type="text"]:focus, .assembly-container select:focus, .assembly-container textarea:focus {
+      border-color: #a9a9a9; }
+  .assembly-container .assembly-quote-alert {
+    position: relative;
+    padding: 10px 10px 10px 110px;
+    background: url(./../../images/assembly/assembly_quote_success.png) left center no-repeat; }
+    .assembly-container .assembly-quote-alert h1 {
+      margin: 0 0 10px 0;
+      color: #000;
+      font-size: 26px;
+      font-weight: 600; }
+    .assembly-container .assembly-quote-alert p span {
+      color: #ff702b; }
+    .assembly-container .assembly-quote-alert a.continue-link {
+      display: block;
+      right: 0;
+      position: absolute;
+      top: 24px;
+      padding: 6px 10px;
+      color: #fff;
+      background: #26c5af; }
+      .assembly-container .assembly-quote-alert a.continue-link:hover {
+        background: #24bda8; }
+  .assembly-container .assembly-box {
+    background: #fff;
+    padding: 20px;
+    margin: 0 auto 20px;
+    width: 1200px;
+    -webkit-transition: width .4s ease;
+            transition: width .4s ease; }
+  .assembly-container .assembly-process {
+    overflow: hidden;
+    width: 95%;
+    height: 50px;
+    margin: 0 auto; }
+    .assembly-container .assembly-process li {
+      width: 25%;
+      float: left;
+      text-align: center;
+      position: relative;
+      color: #3a3e3a;
+      line-height: 75px; }
+      .assembly-container .assembly-process li .line {
+        display: block;
+        width: 100%;
+        height: 2px;
+        top: 18px; }
+      .assembly-container .assembly-process li .cycle {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        top: 15px; }
+      .assembly-container .assembly-process li .line, .assembly-container .assembly-process li .cycle {
+        background: #f0f0f0;
+        position: absolute;
+        right: 0; }
+      .assembly-container .assembly-process li.active {
+        color: #26c5af; }
+        .assembly-container .assembly-process li.active .line, .assembly-container .assembly-process li.active .cycle {
+          background: #26c5af; }
+  .assembly-container .add {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e6e6e6;
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+    line-height: 32px;
+    font-size: 20px;
+    color: #ababab; }
+    .assembly-container .add:hover {
+      background: #26c5af;
+      color: #fff;
+      border-color: #26c5af; }
+    .assembly-container .add.other {
+      height: 32px; }
+  .assembly-container .fetch-loading {
+    text-align: center;
+    height: 500px;
+    line-height: 300px; }
+  .assembly-container .assembly-box {
+    padding: 15px 40px;
+    overflow: hidden; }
+    .assembly-container .assembly-box form {
+      height: auto; }
+    .assembly-container .assembly-box .body-form h2 {
+      margin: 30px 0;
+      font-size: 18px;
+      color: #000;
+      font-weight: 600;
+      width: 206px;
+      text-align: right;
+      color: #042605;
+      position: relative;
+      padding-right: 10px; }
+      .assembly-container .assembly-box .body-form h2 span {
+        position: absolute;
+        left: 226px;
+        top: 4px;
+        color: #888;
+        font-size: 13px;
+        text-align: left;
+        font-weight: 400;
+        width: 810px; }
+    .assembly-container .assembly-box .body-form .pcb-body {
+      height: 960px;
+      padding-bottom: 40px;
+      overflow: hidden; }
+      .assembly-container .assembly-box .body-form .pcb-body.more {
+        height: auto; }
+    .assembly-container .assembly-box .body-form .option-body {
+      padding: 0 20px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #f2f2f2;
+      position: relative; }
+    .assembly-container .assembly-box .body-form label {
+      float: left;
+      display: block;
+      height: 32px;
+      line-height: 32px;
+      position: relative;
+      cursor: pointer;
+      text-overflow: ellipsis;
+      overflow: hidden; }
+      .assembly-container .assembly-box .body-form label.long-word {
+        line-height: 16px; }
+      .assembly-container .assembly-box .body-form label span {
+        position: absolute;
+        right: 14px;
+        top: 11px;
+        display: block;
+        background: url(./../../images/assembly/option-tips.png) center center no-repeat;
+        width: 14px;
+        height: 14px; }
+    .assembly-container .assembly-box .body-form .templete {
+      color: #26c5af;
+      text-decoration: none; }
+  .assembly-container .upload-body .ipt {
+    overflow: hidden; }
+  .assembly-container .upload-body .fake-box {
+    float: left;
+    width: 810px;
+    position: relative;
+    cursor: pointer; }
+    .assembly-container .upload-body .fake-box input[type="file"] {
+      opacity: 0;
+      width: 100%;
+      height: 38px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      cursor: pointer; }
+    .assembly-container .upload-body .fake-box input[type="text"] {
+      width: 100%; }
+    .assembly-container .upload-body .fake-box .file-btn {
+      height: 36px;
+      width: 36px;
+      text-align: center;
+      line-height: 36px;
+      right: 1px;
+      top: 1px;
+      position: absolute;
+      color: #000;
+      font-size: 26px;
+      z-index: 1;
+      border-left: 1px solid #e6e6e6; }
+      .assembly-container .upload-body .fake-box .file-btn.ok {
+        background: url(./../../images/newIndex/assembly-upload-ok.png) center center no-repeat; }
+      .assembly-container .upload-body .fake-box .file-btn.false {
+        background: url(./../../images/newIndex/assembly-upload-false.png) center center no-repeat; }
+    .assembly-container .upload-body .fake-box .remove {
+      display: block;
+      width: 38px;
+      height: 38px;
+      right: -44px;
+      top: 0;
+      position: absolute;
+      text-align: center;
+      line-height: 34px;
+      font-size: 20px;
+      color: #888;
+      -webkit-transform: rotate(45deg);
+          -ms-transform: rotate(45deg);
+              transform: rotate(45deg); }
+    .assembly-container .upload-body .fake-box .add-upload-ipt {
+      display: block;
+      height: 38px;
+      line-height: 34px;
+      float: right;
+      padding: 0 20px;
+      color: #3a3a3a;
+      border: 1px solid #ddd; }
+      .assembly-container .upload-body .fake-box .add-upload-ipt:hover {
+        border-color: #26c5af;
+        background: #26c5af;
+        color: #fff; }
+  .assembly-container .submit-quote {
+    width: 370px;
+    border: none;
+    height: 50px;
+    position: relative;
+    outline: none;
+    line-height: 50px;
+    display: block;
+    margin: 20px auto;
+    background: #26c5af;
+    text-align: center;
+    color: #fff;
+    font-size: 18px; }
+    .assembly-container .submit-quote:hover {
+      background: #24bda8; }
+    .assembly-container .submit-quote i {
+      display: block;
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      right: 105px;
+      top: 16px;
+      background: url(./../../images/load/add_cart_btn_loading.gif) center center no-repeat; }
+    .assembly-container .submit-quote.disabled {
+      background: #bfbfbf !important; }
+  .assembly-container .option-tips {
+    position: absolute;
+    top: 0;
+    left: 200px;
+    z-index: 10;
+    padding: 12px;
+    background: #fff;
+    color: #333;
+    max-width: 400px;
+    border-radius: 3px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15); }
+  .assembly-container .moreoption-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+    z-index: 2;
+    color: #555; }
+    .assembly-container .moreoption-btn i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background: url(./../../images/slide_plus.png) -14px 0 no-repeat;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+      margin-left: 8px; }
+    .assembly-container .moreoption-btn.more i {
+      background-position: 0 0;
+      top: 1px; }
+    .assembly-container .moreoption-btn:hover {
+      color: #aaa; }
+  .assembly-container .option {
+    position: relative; }
+  .assembly-container .ipt {
+    margin-bottom: 15px; }
+    .assembly-container .ipt label {
+      width: 206px;
+      text-align: right;
+      display: inline-block;
+      padding-right: 30px; }
+      .assembly-container .ipt label em {
+        font-style: normal;
+        font-size: 18px; }
+    .assembly-container .ipt input, .assembly-container .ipt select {
+      height: 38px;
+      line-height: 38px;
+      width: 50%; }
+    .assembly-container .ipt.other input, .assembly-container .ipt.other select {
+      height: 32px;
+      line-height: 32px; }
+    .assembly-container .ipt em:after {
+      content: '*';
+      color: #ff4400;
+      vertical-align: middle;
+      margin-right: 10px; }
+    .assembly-container .ipt.pure-u-1-1 input {
+      width: 810px; }
+    .assembly-container .ipt.qty .qty-box {
+      width: 64px;
+      display: inline-block;
+      margin-right: 10px;
+      position: relative; }
+      .assembly-container .ipt.qty .qty-box:last-child {
+        margin-right: 0; }
+      .assembly-container .ipt.qty .qty-box input {
+        width: 100%; }
+        .assembly-container .ipt.qty .qty-box input:hover + i.remove, .assembly-container .ipt.qty .qty-box input:focus + i.remove {
+          display: block; }
+      .assembly-container .ipt.qty .qty-box i.remove {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 38px;
+        width: 24px;
+        font-style: normal;
+        cursor: pointer;
+        display: none;
+        background: url(./../../images/close1.png) center center no-repeat; }
+        .assembly-container .ipt.qty .qty-box i.remove:hover {
+          display: block; }
+        .assembly-container .ipt.qty .qty-box i.remove.other {
+          height: 32px; }
+    .assembly-container .ipt.note-box {
+      margin-top: 60px; }
+    .assembly-container .ipt:last-child {
+      margin-bottom: 0; }
+  .assembly-container .option-box {
+    float: left;
+    width: 810px;
+    overflow: hidden; }
+    .assembly-container .option-box .other-input {
+      width: 60px !important;
+      border: 1px solid #e6e6e6;
+      padding: 0 10px;
+      outline: none;
+      position: relative;
+      left: -8px; }
+    .assembly-container .option-box .other-div {
+      float: left;
+      height: 32px;
+      line-height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      position: relative;
+      margin-right: 10px;
+      margin-bottom: 10px; }
+      .assembly-container .option-box .other-div span {
+        color: #aaa; }
+    .assembly-container .option-box input {
+      height: 32px;
+      line-height: 32px; }
+      .assembly-container .option-box input.error-option {
+        border-color: #ff4400; }
+    .assembly-container .option-box .board {
+      width: 200px;
+      float: left;
+      position: relative; }
+      .assembly-container .option-box .board.text {
+        width: 40px;
+        line-height: 34px;
+        text-align: center; }
+      .assembly-container .option-box .board input {
+        width: 100% !important; }
+        .assembly-container .option-box .board input.disable {
+          background: #eaeaea;
+          cursor: not-allowed; }
+      .assembly-container .option-box .board .board-unit {
+        position: absolute;
+        right: 1px;
+        top: 1px;
+        display: block;
+        width: 32px;
+        height: 30px;
+        line-height: 28px;
+        font-style: normal;
+        text-align: center;
+        color: #aaa; }
+    .assembly-container .option-box .unit-tips {
+      float: left;
+      color: #d4d4d4;
+      height: 32px;
+      line-height: 30px;
+      margin-left: 20px; }
+    .assembly-container .option-box.inputs input {
+      width: 240px; }
+    .assembly-container .option-box .option-child {
+      float: left;
+      height: 32px;
+      line-height: 32px;
+      min-width: 32px;
+      border: 1px solid #e6e6e6;
+      color: #666;
+      text-align: center;
+      padding: 0 8px;
+      position: relative;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-bottom: 10px; }
+      .assembly-container .option-box .option-child.active, .assembly-container .option-box .option-child.chose, .assembly-container .option-box .option-child:hover {
+        border-color: #26c5af;
+        color: #26c5af; }
+        .assembly-container .option-box .option-child.active:after, .assembly-container .option-box .option-child.chose:after, .assembly-container .option-box .option-child:hover:after {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          border: 1px solid #26c5af; }
+      .assembly-container .option-box .option-child.disable {
+        border-color: #eaeaea;
+        background: #eaeaea;
+        cursor: not-allowed;
+        color: #b5b5b5; }
+        .assembly-container .option-box .option-child.disable:after {
+          border: none; }
+      .assembly-container .option-box .option-child.active {
+        background: url(./../../images/assembly/option-chose.png) no-repeat right bottom; }
+    .assembly-container .option-box .color {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      position: relative;
+      top: 0px;
+      left: 0;
+      margin-right: 4px; }
+      .assembly-container .option-box .color.Black {
+        background: #000; }
+      .assembly-container .option-box .color.Green {
+        background: #093; }
+      .assembly-container .option-box .color.Blue {
+        background: #03c; }
+      .assembly-container .option-box .color.Red {
+        background: red; }
+      .assembly-container .option-box .color.White {
+        background: #f2f2f2; }
+      .assembly-container .option-box .color.Yellow {
+        background: #ff0; }
+      .assembly-container .option-box .color.None {
+        background: transparent;
+        display: none; }
+    .assembly-container .option-box.active .check-dom {
+      border-color: #26c5af; }
+    .assembly-container .option-box.active .border {
+      border-color: #26c5af;
+      background: url(./../images/option-selected.svg) no-repeat right bottom;
+      background-size: 14px 14px; }
+    .assembly-container .option-box:hover .check-dom {
+      border-color: #26c5af; }
+    .assembly-container .option-box.disabled {
+      color: #b1b1b1; }
+      .assembly-container .option-box.disabled .border {
+        border-color: transparent;
+        background: none; }
+      .assembly-container .option-box.disabled .check-dom {
+        border-color: #eaeaea;
+        background: #eaeaea;
+        cursor: not-allowed; }
+    .assembly-container .option-box.width70 {
+      width: 70px; }
+  .assembly-container .assembly-fake-table {
+    width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    font-family: 'ebrima'; }
+    .assembly-container .assembly-fake-table .table-head {
+      overflow: hidden;
+      height: 60px;
+      line-height: 60px;
+      background: #e3e3e3;
+      margin-bottom: 10px; }
+      .assembly-container .assembly-fake-table .table-head div {
+        float: left;
+        width: 16%;
+        padding: 0 25px;
+        text-align: center;
+        color: #000;
+        font-size: 16px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        overflow: hidden; }
+        .assembly-container .assembly-fake-table .table-head div.a {
+          text-align: left;
+          width: 20%; }
+    .assembly-container .assembly-fake-table .table-body .no-content {
+      width: 100%;
+      height: 300px;
+      line-height: 300px;
+      text-align: center;
+      font-size: 20px;
+      background: #fff;
+      color: #ccc;
+      margin-bottom: 200px; }
+    .assembly-container .assembly-fake-table .table-body .table-tr {
+      background: #fff;
+      height: 100px;
+      line-height: 100px;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+      overflow: hidden; }
+      .assembly-container .assembly-fake-table .table-body .table-tr div {
+        float: left;
+        text-align: center;
+        padding: 0 25px;
+        width: 16%;
+        text-overflow: ellipsis;
+        overflow: hidden; }
+        .assembly-container .assembly-fake-table .table-body .table-tr div.a {
+          text-align: left;
+          width: 20%; }
+        .assembly-container .assembly-fake-table .table-body .table-tr div.red {
+          color: #ff702b; }
+        .assembly-container .assembly-fake-table .table-body .table-tr div a {
+          color: #2ac983; }
+          .assembly-container .assembly-fake-table .table-body .table-tr div a.re {
+            color: #ff702b;
+            margin-left: 25px; }
+    .assembly-container .assembly-fake-table.details {
+      width: 100%; }
+      .assembly-container .assembly-fake-table.details .table-head {
+        background: #fff;
+        font-family: 'ebrima'; }
+        .assembly-container .assembly-fake-table.details .table-head div {
+          font-size: 14px;
+          width: 25%; }
+      .assembly-container .assembly-fake-table.details .table-body {
+        font-family: 'ebrima';
+        font-size: 16px; }
+        .assembly-container .assembly-fake-table.details .table-body .table-tr {
+          box-shadow: none;
+          cursor: pointer;
+          -webkit-transition: all .4s;
+                  transition: all .4s;
+          border-top: 1px solid #f2f2f2;
+          margin-bottom: 0; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr div {
+            width: 25%;
+            position: relative; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr:hover {
+            background: #fafafa; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr .fail {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 40px;
+            height: 20px;
+            line-height: 20px;
+            width: 62px;
+            color: #ff702b;
+            background: #fffaed;
+            border-radius: 2px; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr .cart-btn {
+            height: 40px;
+            width: 130px;
+            line-height: 40px;
+            text-align: center;
+            display: inline-block;
+            background: #e4e4e4;
+            color: #fff; }
+            .assembly-container .assembly-fake-table.details .table-body .table-tr .cart-btn.active {
+              background: #2ac983; }
+              .assembly-container .assembly-fake-table.details .table-body .table-tr .cart-btn.active:hover {
+                background: #28c17e; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr .switch-arrow {
+            width: 25px;
+            height: 18px;
+            background: url(./../../images/new-cart-arrow.png) 0 3px no-repeat;
+            display: inline-block; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos {
+            float: none;
+            width: 100%;
+            border-top: 1px dashed #dcdcdc;
+            background: #fff; }
+            .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos .tip-box {
+              float: none;
+              width: 100%;
+              line-height: 1em;
+              padding: 0 0;
+              text-align: left;
+              font-size: 14px; }
+              .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos .tip-box .infos-tip:first-child {
+                border-top: 1px dashed #eee; }
+              .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos .tip-box .infos-tip:last-child {
+                padding-bottom: 15px; }
+            .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos .infos-tip {
+              float: none;
+              width: 100%;
+              line-height: 1.4em;
+              padding: 15px 0 0;
+              text-align: left;
+              font-size: 14px; }
+              .assembly-container .assembly-fake-table.details .table-body .table-tr .price-infos .infos-tip .cloum {
+                width: 35%;
+                display: inline-block;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                white-space: nowrap; }
+          .assembly-container .assembly-fake-table.details .table-body .table-tr.open {
+            height: auto; }
+            .assembly-container .assembly-fake-table.details .table-body .table-tr.open .switch-arrow {
+              background-position: -25px 3px; }
+      .assembly-container .assembly-fake-table.details dl {
+        width: 33.3333%;
+        float: left;
+        text-align: left;
+        padding-left: 20px; }
+        .assembly-container .assembly-fake-table.details dl dt {
+          font-weight: 600;
+          margin: 20px 0; }
+        .assembly-container .assembly-fake-table.details dl dd {
+          margin: 15px 0; }
+          .assembly-container .assembly-fake-table.details dl dd span {
+            color: #b6b6b6;
+            padding-right: 5px;
+            display: inline-block;
+            width: 180px; }
+          .assembly-container .assembly-fake-table.details dl dd.line {
+            height: 1px;
+            width: 80%;
+            background-color: #eee;
+            margin-bottom: 0; }
+          .assembly-container .assembly-fake-table.details dl dd.sub {
+            padding-top: 10px;
+            border-top: 1px solid #f2f2f2;
+            color: #ff702b;
+            width: 95%; }
+            .assembly-container .assembly-fake-table.details dl dd.sub i {
+              font-size: 15px;
+              color: #666;
+              text-decoration: line-through;
+              font-style: normal;
+              padding: 0 10px; }
+  .assembly-container .pagination {
+    margin: 20px auto;
+    text-align: center; }
+    .assembly-container .pagination a {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 3px;
+      text-align: center;
+      font-size: 13px;
+      background: #fff;
+      color: #666; }
+      .assembly-container .pagination a.active {
+        background: #26c5af;
+        color: #fff; }
+      .assembly-container .pagination a:hover {
+        background: #26c5af;
+        color: #fff; }
+      .assembly-container .pagination a.dotted {
+        background: none;
+        cursor: default; }
+        .assembly-container .pagination a.dotted:hover {
+          color: #666;
+          background: none; }
+  .assembly-container .assembly-details-box {
+    width: 1200px;
+    background: #fff;
+    margin: auto;
+    overflow: hidden;
+    padding: 30px 45px;
+    font-size: 16px;
+    color: #666;
+    font-family: 'ebrima';
+    margin-bottom: 20px; }
+    .assembly-container .assembly-details-box .col-md-4 {
+      margin-bottom: 24px; }
+      .assembly-container .assembly-details-box .col-md-4 span {
+        color: #b6b6b6;
+        padding-right: 5px; }
+    .assembly-container .assembly-details-box .details-notice {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.7em;
+      margin-bottom: 20px;
+      width: 100%;
+      float: left;
+      word-break: break-word;
+      overflow: hidden; }
+    .assembly-container .assembly-details-box caption {
+      font-size: 20px;
+      color: #666;
+      padding: 20px 0 30px;
+      font-weight: 600; }
+      .assembly-container .assembly-details-box caption span {
+        display: inline-block;
+        color: #fff;
+        background: #ddd;
+        border-radius: 2px;
+        padding: 1px 5px;
+        font-size: 13px;
+        font-weight: 400; }
+    .assembly-container .assembly-details-box table.details-table {
+      width: 96%;
+      margin: 0 auto 20px;
+      text-align: left;
+      margin-bottom: 35px;
+      table-layout: fixed; }
+      .assembly-container .assembly-details-box table.details-table caption {
+        text-align: left; }
+      .assembly-container .assembly-details-box table.details-table tr td {
+        color: #666;
+        padding: 10px 0;
+        border: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-wrap: break-word; }
+        .assembly-container .assembly-details-box table.details-table tr td:nth-child(odd) {
+          color: #b6b6b6; }
+      .assembly-container .assembly-details-box table.details-table.bg {
+        border: 1px solid #fafafa;
+        width: 100%;
+        margin-bottom: 0; }
+        .assembly-container .assembly-details-box table.details-table.bg caption {
+          text-align: center;
+          padding: 0 0 20px 0; }
+        .assembly-container .assembly-details-box table.details-table.bg tr th {
+          background: #fafafa;
+          padding: 10px;
+          border-right: 2px solid #fff;
+          border-bottom: 2px solid #fff;
+          font-weight: 400;
+          text-align: center; }
+          .assembly-container .assembly-details-box table.details-table.bg tr th:first-child {
+            text-align: left; }
+          .assembly-container .assembly-details-box table.details-table.bg tr th:last-child {
+            border: none; }
+        .assembly-container .assembly-details-box table.details-table.bg tr td {
+          padding: 10px;
+          text-align: center;
+          border-bottom: 1px solid #fafafa;
+          border-right: 1px solid #fafafa; }
+          .assembly-container .assembly-details-box table.details-table.bg tr td:nth-child(odd) {
+            color: #666; }
+          .assembly-container .assembly-details-box table.details-table.bg tr td:last-child {
+            border-right: none; }
+          .assembly-container .assembly-details-box table.details-table.bg tr td.dark {
+            background: #fafafa;
+            text-align: left;
+            border-bottom: 2px solid #fff;
+            border-right: 2px solid #fff; }
+        .assembly-container .assembly-details-box table.details-table.bg tr:last-child td {
+          border-bottom: none; }
+    .assembly-container .assembly-details-box h2 {
+      margin: 0 0 20px 20px;
+      font-size: 20px;
+      font-weight: 600; }
+    .assembly-container .assembly-details-box .details-tip {
+      padding: 8px 20px;
+      background: #fffaed;
+      color: #ff4400;
+      font-size: 14px; }
+
+.modal-mask {
+  position: fixed;
+  z-index: -9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: table;
+  -webkit-transition: opacity .3s ease;
+          transition: opacity .3s ease;
+  font-family: embria;
+  opacity: 0; }
+  .modal-mask .modal-wrapper {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 0 20px 120px 20px; }
+  .modal-mask .modal-container {
+    position: relative;
+    -webkit-transform: scale(1.1);
+        -ms-transform: scale(1.1);
+            transform: scale(1.1);
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 30px;
+    background-color: #fff;
+    font-size: 14px;
+    box-shadow: 0 3px 55px rgba(0, 0, 0, 0.18);
+    -webkit-transition: all .3s ease;
+            transition: all .3s ease; }
+  .modal-mask h3 {
+    margin: 0;
+    color: #333;
+    font-size: 18px; }
+  .modal-mask .modal-body {
+    margin: 20px 0 20px 50px;
+    position: relative; }
+    .modal-mask .modal-body .modal-ico {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: -50px;
+      width: 30px;
+      height: 30px;
+      background: url(./../../images/newIndex/assembly-upload-ok1.png) 0 0 no-repeat; }
+  .modal-mask .modal-footer {
+    overflow: hidden; }
+  .modal-mask .modal-default-btn {
+    float: right;
+    background-color: #24bda8;
+    border: none;
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 2px;
+    outline: none;
+    margin-left: 10px; }
+    .modal-mask .modal-default-btn:hover {
+      background-color: #26c5af; }
+    .modal-mask .modal-default-btn.cancel {
+      background: #ddd; }
+      .modal-mask .modal-default-btn.cancel:hover {
+        background: #eee; }
+  .modal-mask .modal-default-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    outline: none;
+    width: 18px;
+    height: 18px;
+    background: #fff url(./../../images/message_remove_btn.png) 0 0 no-repeat; }
+    .modal-mask .modal-default-close:hover {
+      background-position: 0 -83px; }
+  .modal-mask.active {
+    opacity: 1;
+    z-index: 9999; }
+    .modal-mask.active .modal-container {
+      -webkit-transform: scale(1);
+          -ms-transform: scale(1);
+              transform: scale(1); }
+  .modal-mask.err .modal-body .modal-ico {
+    background: url(./../../images/newIndex/assembly-upload-false1.png) 0 0 no-repeat; }
+  .modal-mask.err .modal-footer {
+    display: none; }
+  .modal-mask.err .modal-default-close {
+    display: none; }
+
+@media (max-width: 1250px) {
+  .assembly-container .assembly-box {
+    width: 1000px; }
+  .assembly-container .option-box, .assembly-container .ipt.pure-u-1-1 input, .assembly-container .upload-body .fake-box {
+    width: 610px; }
+  .assembly-container .option-box.inputs input {
+    width: 150px; }
+  .assembly-container .assembly-box .body-form h2 span {
+    width: 610px; }
+  .assembly-container .option-box .board {
+    width: 150px; } }
+.no-confirm {
+  position: absolute;
+  line-height: 1em;
+  width: 220px;
+  top: 0;
+  left: 0; }
+  .no-confirm:before {
+    border: 4px solid transparent;
+    border-top-color: #3a3a3a;
+    display: block;
+    width: 1px;
+    height: 1px;
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 49%; }
+  .no-confirm-inner {
+    background: #3a3e3a;
+    padding: 12px 20px;
+    color: #fff;
+    width: 100%; }
+
+/*# sourceMappingURL=assembly.css.map */

@@ -1,0 +1,373 @@
+// the phone css
+
+@import 'ico.scss';
+// Landscape phones and down
+@media (max-width: 480px) {
+	body {
+		font-size: 62.5%;
+	}
+	a{
+		outline: none;
+		&:focus {
+			outline: none;
+		}
+		&:hover {
+			outline: none;
+		}
+	}
+	.not-mob {
+		display:none;
+	}
+	.is-mob {
+		display: block;
+	}
+	.capa .cap-big-title{
+		padding: 0 2rem;
+	}
+	.star-order-btn {
+		width: 70%;
+	}
+	#navbar {
+	    background-color: #313131;
+	}
+	.new-logo {
+		display: block;
+		text-align: center;
+		padding:10px 0;
+		img {
+			margin:0 auto;
+			width:56%;
+		}
+		&:focus {
+			outline: none;
+		}
+		&:hover {
+			outline: none;
+		}
+	}
+	.mob-header {
+		position:relative;
+		height: 4.8rem;
+		line-height: 4.8rem;
+		.menu-btn {
+			position:absolute;
+			right: 2rem;
+			color: #818181;
+			font-size: 2.4rem;
+			span {
+				&:focus {
+					color: #fff;
+				}
+			}
+		}
+	}
+	#mob-banner-box{
+		position:relative;
+		.mob-nav {
+			display: none;
+			top: 4.8rem;
+			z-index: 9999999;
+			position:absolute;
+			width:100%;
+		    min-height: 20rem;
+		    overflow: hidden;
+		    padding:2rem;
+			background:rgba(49,49,49,.9);
+			.mob-nav-list {
+				h4{
+					color: #fff;
+					font-size: 1.4rem;
+					text-align: left;
+					padding:1.2rem;
+					font-weight:400;
+					background:#2d8f64;
+					margin-bottom: 2px;
+					font-weight: 400;
+					margin-top: 0;
+					.glyphicon {
+						float: right;
+					}
+				}
+				ul {
+					display: none;
+					background:rgba(45, 143, 100, .3);
+					li {
+						color: #fff;
+						font-size: 1.4rem;
+						list-style: disc;
+						padding:.8rem 1.2rem;
+						list-style-position: inside;
+						line-height: 1rem;
+						&:first-child{
+							padding-top:1.5rem;
+						}
+						&:last-child{
+							padding-bottom:1.5rem;
+						}
+						a {
+							color: #fff;
+							&:hover {
+								color: #2d8f64;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+  	.mob-banner { 
+  		position: relative; 
+  		overflow: auto;
+  		ul {
+  			li {
+	  			list-style: none;
+	  			background-size:cover;
+	  			float: left;
+	  			min-height: 20rem;
+	  		}
+  		}
+  		.dots{
+		    position: absolute;
+		    left: 0;
+		    right: 0;
+		    bottom: .4rem;
+		    text-align: center;
+			li {
+			    display: inline-block;
+			    width: 10px;
+			    height: 10px;
+			    margin: 0 4px;
+			    text-indent: -999em;
+			    border: 2px solid #fff;
+			    border-radius: 6px;
+			    cursor: pointer;
+			    opacity: .4;
+			}
+			li.active {
+			    background: #fff;
+			    opacity: 1;
+			}
+  		}
+  	}
+	
+	.padd-right {
+		padding-right:.25rem;
+		padding-left:.5rem;
+	}
+	.padd-left {
+		padding-left:.25rem;
+		padding-right:.5rem;
+	}
+	.quote-type-box{
+		border:2px solid #e7e7e7;
+		border-radius:2px;
+		margin-bottom: 2rem;
+		&:hover{
+			border-color:#d2d2d2;
+			cursor: pointer;
+		}
+		.title {
+			letter-spacing: -.5px;
+			font-weight: 400;
+			font-size:1.6rem;
+			text-align:center;
+			height: 4rem;
+			line-height: 4rem;
+			margin:0 auto;
+			color: #2baf75;
+			background:#f8f8f8;
+			font-family:Candara, "Helvetica Neue", Helvetica, Arial, sans-serif;
+		}
+		.details {
+			padding:1.2rem;
+			font-size: 1.2rem;
+			color: #5d5d5d;
+			line-height: 1.4rem;
+			margin:0;
+			background:#fff;
+			height: 15rem;
+			.more{
+				color: #ea9e19;
+				cursor: pointer;
+			}
+		}
+		p {
+			width: 100%;
+			margin:0;
+			padding:.5rem 0;
+			color: #858585;
+			background:#fff;
+			text-align: center;
+			letter-spacing: -.05rem;
+			font-size:1rem;
+			.left{
+				text-align: right;
+				display: inline-block;
+				width: 45%;
+				float: left;
+			}
+			.right{
+				text-align: left;
+				display: inline-block;
+				width: 53%;
+			}
+		}
+		.grey{
+			background:#f8f8f8;
+		}
+	}
+	#mob-why-us {
+		margin:0 auto;
+		padding-bottom:1.8rem;
+		.title {
+			font-size: 1.8rem;
+			color: #606060;
+			text-align:center;
+			font-family: Candara;
+		}
+		.title-content{
+			font-size: 1rem;
+			color:#949494;
+			text-align:center;
+			margin-bottom: 1rem;
+		}
+		.details {
+			font-size: .8rem;
+			color: #949494;
+			text-align:center;
+			margin-top: 1rem;
+		}
+		.index_cycle_mob{
+			width:80%;
+			background:#2baf75;
+			text-align:center;
+			padding-bottom: 40%;
+			padding-top: 40%;
+			font-family:fantasy;
+			height: 0;
+			margin:0 auto;
+			font-size:1.8rem;
+			color:#fff;
+			line-height: 0rem;
+			border-radius:50%;
+			&:hover{
+				background-color: #2baf75;
+			}
+		}
+	}
+	#coustom-comment{
+		padding-bottom:2rem;
+		.coustom-comment-bg {
+		    background: #fff;
+		    width: 100%;
+		    margin: 0 auto;
+		}
+		.title {
+			font-size: 1.8rem;
+			color: #5a5a5a;
+			text-align: center;
+			margin:2rem auto 0;
+			font-family:Candara, "Helvetica Neue", Helvetica, Arial, sans-serif;
+		}
+	}
+	.mob-center-title {
+		padding:0 2rem;
+		font-size: 1.3rem;
+		color: #2baf75;
+	}
+	.no-border{
+		border:none !important;
+	}
+	.comment-box.no-border {
+		border-bottom: 1px dotted #c8c7c7;
+	}
+	.comment-box{
+		border-bottom:1px dotted #c8c7c7;
+		overflow:hidden;
+	    padding: 2rem 0rem 0 0rem;
+	    position:relative;
+	    .user_post_symbol{
+	    	position:absolute;
+	    	left:0;
+	    	top: 1rem;
+	    }
+	    .mob-comment-text {
+	    	padding-left:2.5rem;
+	    }
+		.comment-content {
+			p{
+				font-size: 1.2rem;
+				color: #a1a1a1;
+				line-height: 1.4rem;
+			}
+		}
+		.info{
+			padding:0 0 1rem;
+			overflow: hidden;
+			.comment-img{
+				width: 6rem;
+				float: left;
+				margin-right: 1.6rem;
+			}
+			.comment-state{
+				width: auto;
+				float: left;
+				color: #5f5f5f;
+				.comment-name{
+					line-height: 3rem;
+				}
+				.comment-state{
+					color:#a8a8a8;
+				}
+			}
+		}
+	}
+	#footer {
+		background:#3a3a3a;
+		padding:2rem 0 2rem;
+	h4 {
+		font-size: 1.4rem;
+		color:#f3f3f3;
+		margin:0 0 2rem 0;
+		font-weight: 400;
+	}
+	ul {
+		padding:0;
+		li {
+			display: block;
+			list-style: none;
+			a {
+				color: #adadad;
+				display: block;
+				&:hover{
+					color: #fff;
+					text-decoration: none;
+				}
+			}
+		}
+	}
+	.contact-us{
+		margin-bottom: 1.5rem;
+		li {
+			color: #adadad;
+			padding:.4rem 0;
+			line-height: 1.5rem;
+			font-size: 1.2rem;
+		}
+	}
+	.ios{
+		overflow: hidden;
+		li {
+			display: block;
+			width:33%;
+			float: left;
+			margin-right: 0;
+		}
+  }
+  
+	}
+}
+ 
+
+ 
+// Large desktop

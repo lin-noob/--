@@ -1,0 +1,138 @@
+.reveal-modal-bg {
+	position: fixed;
+	height: 100%;
+	width: 100%;
+	z-index: 10000;
+	display: none;
+	top: 0;
+	left: 0;
+	background: rgba(0,0,0,.2);
+	filter: alpha(opacity=30)
+}
+
+.reveal-modal {
+	visibility: hidden;
+	top: 100px;
+	left: 50%;
+	margin-left: -260px;
+	width: 520px;
+	background: #fff;
+	position: absolute;
+	padding: 30px 40px 34px;
+	z-index: 10001;
+	behavior: url(PIE.php)
+}
+
+.reveal-modal.small {
+	width: 200px;
+	margin-left: -140px
+}
+
+.reveal-modal.medium {
+	width: 400px;
+	margin-left: -200px
+}
+
+.reveal-modal.large {
+	width: 600px;
+	margin-left: -340px
+}
+
+.reveal-modal.xlarge {
+	width: 800px;
+	margin-left: -440px
+}
+
+.reveal-modal.flat {
+	width: 688px;
+	margin-left: -344px;
+  padding: 0;
+  height: 265px;
+}
+
+.reveal-modal.flat .reveal-modal-main {
+	padding:74px 108px 37px 139px
+}
+
+.reveal-modal.flat .reveal-modal-main-content {
+	margin-bottom: 25px;
+	position: relative
+}
+
+.reveal-modal.flat .reveal-modal-main-content .big-text {
+	font-size: 20px
+}
+
+.reveal-modal.flat .reveal-modal-main-content .main-color {
+  color: #666666;
+  padding-left: 20px;;
+  margin-bottom: 58px;
+}
+
+.reveal-modal.flat .reveal-modal-main-content .main-ico {
+	display: block;
+	width: 40px;
+	height: 40px;
+	position: absolute;
+	left: -60px;
+	top: -10px;
+	background: url(../../images/cart-message-ico.png)  no-repeat
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom {
+	overflow: hidden
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom a {
+	display: block;
+	width: 192px;
+	height: 44px;
+	line-height: 44px;
+	border-radius: 5px;
+	border: 1px solid #999999;
+	font-size: 14px;
+	text-align: center
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom a.confirm {
+	background: #00936d;
+	border-color: #00936d;
+	color: #fff;
+	float: right
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom a.cancel {
+	color: #666666;
+	float: left
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom a.confirm:hover {
+  background: #077357;
+  border-color: #077357;
+}
+
+.reveal-modal.flat .reveal-modal-main-bottom a.cancel:hover {
+  background: #00936d;
+  border-color: #00936d;
+  color: #ffffff;
+}
+
+.reveal-modal .close-reveal-modal {
+	border-radius: 50%;
+	position: absolute;
+	top: -30px;
+	right: -31px;
+	width: 35px;
+	height: 35px;
+	background: url(../../images/user-close.png) center center no-repeat;
+	cursor: pointer
+}
+
+.reveal-modal.flat .close-reveal-modal {
+	top: -20px;
+	right: -20px;
+  background: url(../../images/cart-message-close.png) no-repeat;
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+}

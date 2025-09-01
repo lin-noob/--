@@ -1,0 +1,793 @@
+<extend name="Base/common" />
+
+<block name="body">
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="../Home/css/newIndex/assembly.css"
+  />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="../Home/css/newIndex/pcblayout.css"
+  />
+  <style>
+    .pcb-dwj {
+      display: block;
+    }
+    .error-option {
+      border-color: #f40 !important;
+    }
+    .pcb-component {
+      overflow: hidden;
+    }
+    .hiddenLable {
+      visibility: hidden;
+    }
+    .option-alert-text {
+      color: #999;
+      margin-top: 8px;
+    }
+    .ftext {
+      float: left;
+      width: 100%;
+      margin-top: -6px;
+    }
+    [v-cloak] {
+      display: none;
+    }
+  </style>
+  <div class="assembly-container">
+    <form id="appForm">
+      <input type="hidden" name="unit" value="{$context.unit}" />
+      <input type="hidden" name="currency" value="{$context.currency}" />
+      <input type="hidden" name="pcb_rate" :value="pcbRate" />
+      <input v-if="quote_id" type="hidden" name="quote_id" :value="quote_id" />
+      <div v-if="pcbOptions['PCB_LEAD_TIME']">
+        <input
+          v-for="(option, index) in pcbOptions['PCB_LEAD_TIME'].options"
+          :key="index"
+          :value="option.option"
+          type="hidden"
+          name="leadtime[]"
+        />
+      </div>
+      <!-- <div class="timeline-box">
+        <ul class="assembly-process">
+          <li class="active">
+            <span class="cycle"></span>
+            <span class="line"></span>
+            Submit inquiry
+          </li>
+          <li>
+            <span class="cycle"></span>
+            <span class="line"></span>
+            Receive quotation
+          </li>
+          <li>
+            <span class="cycle"></span>
+            <span class="line"></span>
+            Confirm BOM
+          </li>
+          <li>
+            <span class="cycle"></span>
+            <span class="line"></span>
+            Create order
+          </li>
+        </ul>
+    </div> -->
+
+      <div id="small-screen-box" class="wrap">
+        <div class="assembly-box">
+          <h1>PCB Layout Quote</h1>
+          <div class="body-form">
+            <div class="pcb-component option-body pure-g">
+              <!-- 项目名称 -->
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>Project Name</label>
+                <div class="option-box inputs">
+                  <input
+                    maxlength="200"
+                    v-model="project_name"
+                    name="project_name"
+                    v-on:keyup="validate($event, project_name)"
+                    class="required"
+                    type="text"
+                  />
+                </div>
+              </div>
+
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>Have .sch?</label>
+                <div class="option-box">
+                  <input type="hidden" name="have_sch" :value="have_sch" />
+                  <div
+                    @click="have_sch = true"
+                    :class="[have_sch == true ? 'active' : '']"
+                    class="option-child"
+                  >
+                    Yes
+                  </div>
+                  <div
+                    @click="have_sch = false"
+                    :class="[have_sch == false ? 'active' : '']"
+                    class="option-child"
+                  >
+                    No
+                  </div>
+                </div>
+              </div>
+              <p class="pcblayout-description upload-tip-text">
+                If you only have a PDF of your schematic, we will need to redraw
+                it into a .sch format, which will incur an additional cost. Our
+                service team will reach out to you for more details.
+              </p>
+
+              <!-- EDA Software -->
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>EDA Software</label>
+                <div class="option-box inputs">
+                  <input
+                    maxlength="200"
+                    v-model="eda_software"
+                    name="eda_software"
+                    v-on:keyup="validate($event, eda_software)"
+                    class="required"
+                    type="text"
+                  />
+                </div>
+              </div>
+
+              <!-- Schematic/Netlist -->
+              <div
+                class="ipt option pure-u-1-1 pcblayout-item pcblayout-upload"
+              >
+                <label>Schematic/Netlist</label>
+                <div class="upload-container">
+                  <div class="bg-light upload-block">
+                    <div
+                      :class="[pcblayout.status == 0 ? 'quote-upload-file' : 'quote-upload-file ok']"
+                      v-cloak
+                    >
+                      <div class="upload-text">
+                        <em v-if="pcblayout.require" class="text-danger"></em>
+                        <svg
+                          class="svg-upload"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                          ></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <svg
+                          class="svg-file"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span class="texts">$[pcblayout.title]$</span>
+                        <span class="success-text text-truncate"
+                          >$[pcblayout.text]$</span
+                        >
+                        <svg
+                          v-show="pcblayout.status != 0"
+                          @click="removeOtherFile($event, 'pcblayout')"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="svg-remove"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="progress">
+                        <div
+                          class="progress-bar progress-bar-striped progress-bar-animated"
+                          role="progressbar"
+                          aria-valuenow="75"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          :style="{width:pcblayout.process+'%'}"
+                        ></div>
+                      </div>
+                      <form enctype="multipart/form-data">
+                        <input
+                          type="hidden"
+                          :value="pcblayout.value"
+                          :name="pcblayout.name"
+                          :class="[pcblayout.require ? 'required' : '']"
+                        />
+                        <input
+                          type="hidden"
+                          :value="pcblayout.fileName"
+                          name="file_pcb_layout_name"
+                        />
+                        <input
+                          @change="uploadFile($event, 'pcblayout')"
+                          type="file"
+                          accept=".zip,.rar,.pdf,.sch"
+                          name="download"
+                        />
+                      </form>
+                    </div>
+                  </div>
+                  <p class="upload-tip-text">
+                    Support zip or rar file, .sch file of your circuit, .pdf of
+                    your schematic
+                  </p>
+                </div>
+              </div>
+
+              <!-- Netlist Type -->
+              <!-- <div class="ipt option pure-u-1-1">
+                <label><em></em>Netlist Type</label>
+                <div class="option-box">
+                  <input
+                    type="hidden"
+                    name="netlist_type"
+                    :value="netlist_type"
+                  />
+                  <div
+                    @click="netlist_type = 'PADSPCB'"
+                    :class="[netlist_type == 'PADSPCB' ? 'active' : '']"
+                    class="option-child"
+                  >
+                    PADSPCB
+                  </div>
+                  <div
+                    @click="netlist_type = 'ALLEGRO'"
+                    :class="[netlist_type == 'ALLEGRO' ? 'active' : '']"
+                    class="option-child"
+                  >
+                    ALLEGRO
+                  </div>
+                  <div
+                    @click="netlist_type = 'Others'"
+                    :class="[netlist_type == 'Others' ? 'active' : '']"
+                    class="option-child"
+                  >
+                    Others
+                  </div>
+                </div>
+              </div> -->
+
+              <div
+                class="ipt option pure-u-1-1 pcblayout-item pcblayout-upload"
+              >
+                <label>BOM</label>
+                <div class="upload-container">
+                  <div class="bg-light upload-block">
+                    <div
+                      :class="[bomFile.status == 0 ? 'quote-upload-file' : 'quote-upload-file ok']"
+                      v-cloak
+                    >
+                      <div class="upload-text">
+                        <em v-if="bomFile.require" class="text-danger"></em>
+                        <svg
+                          class="svg-upload"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                          ></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <svg
+                          class="svg-file"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span class="texts">$[bomFile.title]$</span>
+                        <span class="success-text text-truncate"
+                          >$[bomFile.text]$</span
+                        >
+                        <svg
+                          v-show="bomFile.status != 0"
+                          @click="removeOtherFile($event, 'bomFile')"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="svg-remove"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="progress">
+                        <div
+                          class="progress-bar progress-bar-striped progress-bar-animated"
+                          role="progressbar"
+                          aria-valuenow="75"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          :style="{width:bomFile.process+'%'}"
+                        ></div>
+                      </div>
+                      <input
+                        type="hidden"
+                        :value="bomFile.value"
+                        :name="bomFile.name"
+                        :class="[bomFile.require ? 'required' : '']"
+                      />
+                      <input
+                        type="hidden"
+                        :value="bomFile.fileName"
+                        name="file_bom_name"
+                      />
+                      <input
+                        @change="uploadFile($event, 'bomFile')"
+                        type="file"
+                        accept=".csv,.xlsx,.xlx"
+                        name="download"
+                      />
+                    </div>
+                  </div>
+                  <p class="upload-tip-text">
+                    .xls and .csv of your BOM file, with the MPN of every
+                    component in your circuit size requirement
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="ipt option pure-u-1-1 pcblayout-item pcblayout-upload"
+              >
+                <label>Other Files</label>
+                <div class="upload-container">
+                  <div class="bg-light upload-block">
+                    <div
+                      :class="[supplementaryFile.status == 0 ? 'quote-upload-file' : 'quote-upload-file ok']"
+                      v-cloak
+                    >
+                      <div class="upload-text">
+                        <svg
+                          class="svg-upload"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                          ></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <svg
+                          class="svg-file"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span class="texts">$[supplementaryFile.title]$</span>
+                        <span class="success-text text-truncate"
+                          >$[supplementaryFile.text]$</span
+                        >
+                        <svg
+                          v-show="supplementaryFile.status != 0"
+                          @click="removeOtherFile($event, 'supplementaryFile')"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="svg-remove"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="15" y1="9" x2="9" y2="15"></line>
+                          <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                      </div>
+                      <div class="progress">
+                        <div
+                          class="progress-bar progress-bar-striped progress-bar-animated"
+                          role="progressbar"
+                          aria-valuenow="75"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          :style="{width:supplementaryFile.process+'%'}"
+                        ></div>
+                      </div>
+                      <input
+                        type="hidden"
+                        :value="supplementaryFile.value"
+                        :name="supplementaryFile.name"
+                        :class="[supplementaryFile.require ? 'required' : '']"
+                      />
+                      <input
+                        type="hidden"
+                        :value="supplementaryFile.fileName"
+                        name="file_supplementary_name"
+                      />
+                      <input
+                        @change="uploadFile($event, 'supplementaryFile')"
+                        type="file"
+                        accept=".csv,.xlsx,.xlx,.pdf,.rar,.zip"
+                        name="download"
+                      />
+                    </div>
+                  </div>
+                  <p class="upload-tip-text">
+                    For clarification, supplementary files can be zip, rar, xls,
+                    csv, or pdf.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>PCB Type</label>
+                <div class="option-box inputs">
+                  <input type="hidden" name="pcb_type" :value="pcb_type" />
+                  <div
+                    v-for="(option,index) in pcbTypeOptions"
+                    ::key="index"
+                    @click="handlePcbType(option)"
+                    :class="handlePcbTypeClass(option)"
+                    class="option-child"
+                  >
+                    $[option]$
+                  </div>
+                  <div v-if="isPcbTypeOther" class="other-div required">
+                    <input
+                      type="text"
+                      v-model="pcb_type"
+                      class="other-input required"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>Layers</label>
+                <div class="option-box inputs">
+                  <input type="hidden" name="layer" :value="layer" />
+                  <div
+                    v-for="(option,index) in layerOptions"
+                    ::key="index"
+                    @click="handleLayer(option)"
+                    :class="handleLayerClass(option.option_id)"
+                    class="option-child"
+                  >
+                    $[option.option]$
+                  </div>
+                  <div v-if="isLayerOther" class="other-div required">
+                    <input
+                      type="text"
+                      v-model="layer"
+                      data-name="layer"
+                      class="other-input required"
+                    />
+                    <span>layers</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ipt option pure-u-1-1">
+                <label>Dimensions</label>
+                <div class="option-box inputs">
+                  <div class="option-box">
+                    <div class="board">
+                      <input
+                        name="dimension_w"
+                        v-model="dimension_w"
+                        @input="handleWInput"
+                        type="text"
+                      />
+                      <i class="board-unit">mm</i>
+                    </div>
+                    <div class="board text">*</div>
+                    <div class="board">
+                      <input
+                        name="dimension_h"
+                        v-model="dimension_h"
+                        @input="handleHInput"
+                        type="text"
+                      />
+                      <i class="board-unit">mm</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pad Qty -->
+              <div class="ipt option pure-u-1-1">
+                <label>Pad Qty</label>
+                <div class="option-box inputs">
+                  <input
+                    v-model="quantity"
+                    name="quantity"
+                    data-name="quantity"
+                    v-on:keyup="validate($event, quantity, 'quantity')"
+                    @input="handleQuantityInput"
+                    type="text"
+                  />
+                </div>
+              </div>
+
+              <!-- PCBA Service -->
+              <div class="ipt option pure-u-1-1">
+                <label><em></em>PCBA Service</label>
+                <div class="option-box">
+                  <input
+                    type="hidden"
+                    name="need_pcba_service"
+                    :value="need_pcba_service"
+                  />
+                  <div
+                    @click="need_pcba_service = true"
+                    :class="[need_pcba_service == true ? 'active' : '']"
+                    class="option-child"
+                  >
+                    Yes
+                  </div>
+                  <div
+                    @click="need_pcba_service = false"
+                    :class="[need_pcba_service == false ? 'active' : '']"
+                    class="option-child"
+                  >
+                    No
+                  </div>
+                </div>
+              </div>
+
+              <div class="ipt option pure-u-1-1">
+                <label>Project Description</label>
+                <div class="option-box inputs">
+                  <textarea
+                    v-model="description"
+                    name="description"
+                    type="text"
+                    rows="4"
+                    style="width: 640px"
+                    maxlength="2000"
+                  >
+                  </textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-shop">
+          <div class="shop" :class="quoteBarFixed == true ? 'fixedbox' : ''">
+            <h2>Basic Info</h2>
+            <div class="user-infobox">
+              <div class="ipt pure-u-1-1 note-box" style="margin-top: 0">
+                <label>Name</label>
+                <input name="username" v-model="userName" type="text" />
+              </div>
+              <div class="ipt pure-u-1-1 note-box" style="margin-top: 0">
+                <label>Company</label>
+                <input name="company" v-model="company" type="text" />
+              </div>
+
+              <div class="ipt pure-u-1-1 note-box" style="margin-top: 0">
+                <label><em></em> Country $[country]$</label>
+                <select
+                  class="country_load"
+                  v-model="country"
+                  @change="countryCg"
+                  name="country"
+                >
+                  <option
+                    v-for="(option,index) in countryList"
+                    :value="option.country_code"
+                  >
+                    $[option.country]$
+                  </option>
+                </select>
+              </div>
+              <div
+                class="ipt pure-u-1-1 note-box isShow"
+                style="margin-top: 0"
+                v-if="country_stateList"
+              >
+                <label><em></em>State</label>
+                <select
+                  v-model="country_state"
+                  name="country_state"
+                  class="country_state_load"
+                  @change="country_stateCg"
+                >
+                  <option
+                    v-for="(option,index) in country_stateList"
+                    :value="option"
+                  >
+                    $[option]$
+                  </option>
+                </select>
+              </div>
+              <div class="ipt pure-u-1-1 note-box" style="margin-top: 0">
+                <label>Phone</label>
+                <input name="phone" v-model="phone" type="text" />
+              </div>
+              <div class="ipt pure-u-1-1 note-box" style="margin-top: 0">
+                <label>Notes</label>
+                <input
+                  name="notes"
+                  v-on:keyup="validate($event, note)"
+                  v-model="note"
+                  type="text"
+                />
+              </div>
+              <div class="ipt pure-u-1-1 note-box">
+                <label>
+                  <em></em>
+                  Email
+                </label>
+                <input
+                  name="email"
+                  v-on:keyup="validate($event, email, 'email')"
+                  class="required[email]"
+                  v-model="email"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div class="submit-box">
+              <button
+                @click.prevent="submit()"
+                href="javascript:;"
+                :class="[submiting ? 'submit-quote disabled' : 'submit-quote']"
+              >
+                Submit Quote<i v-if="submiting"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="pcb-dwj" v-show="dwjf">
+          <p class="title">
+            Reorder Notice<span class="close" id="dwj_close"></span>
+          </p>
+          <p class="name">Dear customers:</p>
+          <p class="text">
+            Some old parameters been modified or cancelled for a better
+            experiences in our new interface,
+            <font class="orange-color">please reconfirm</font> the
+            specifications appears as red. If had any problem, please kindly
+            leave a note in the "Speical requirement note" or email us at
+            sales@pcbcart.com
+          </p>
+          <!-- <p class="date"><a class="btn confirm-btn">OK</a> <label class="check">PCBCART.COM</label></p> -->
+          <p class="center">
+            <a class="btn confirm-btn" @click="dwjf=false">OK</a>
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-mask">
+    <div class="modal-wrapper">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3>Notice</h3>
+        </div>
+        <div class="modal-body">
+          <i class="modal-ico"></i>
+          <span class="text"
+            >Inquiry submission is successful and we will quote you within 48
+            hours.</span
+          >
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="modal-default-btn">OK</button>
+        </div>
+        <button type="button" class="modal-default-close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="../Home/js/core/jquery.min.js"></script>
+  <script type="text/javascript" src="../Home/js/core/jquery.form.js"></script>
+  <script type="text/javascript" src="../Home/js/core/lodash.min.js"></script>
+  <script
+    type="text/javascript"
+    src="../Home/js/core/jquery.jqprint-0.3.js"
+    defer
+  ></script>
+  <script type="text/javascript" src="../Home/js/core/localStorage.js"></script>
+  <script type="text/javascript" src="../Home/js/core/vue.js"></script>
+  <script type="text/javascript" src="../Home/js/core/formdata.min.js"></script>
+  <script type="text/javascript" src="../Home/js/core/countries.js"></script>
+  <script type="text/javascript">
+    var UserStatus = {
+    islogin:'{$context.islogin}',
+    unit: '{$context.unit}',
+    currency: '{$context.currency}',
+    email: '{$context.email}',
+      phone: '{$context.phone}',
+      country: '{$context.country}',
+      company: '{$context.company}',
+      state: '{$context.state}',
+      username: '{$context.username}',
+    };
+    var postData = <?php $data=$quote['post_data']; echo !empty($data) ? $data : 'null'; ?>;
+    var postFiles = <?php $data=$quote['files']; echo !empty($data) ? $quote['files_json'] : 'null'; ?>;
+
+    autoPiexlScreen();
+    $(window).resize(function(event) {
+      autoPiexlScreen()
+    });
+
+    function autoPiexlScreen(){
+      var $box = $('#small-screen-box');
+      $('.cart-shop').removeAttr('style');
+      if ($(window).width()<=480) {
+        $box.width(830).addClass('isSmallScreen');
+      }else if($(window).width()>480 && $(window).width() < 1580) {
+        $box.width($(window).width() - 350).addClass('isSmallScreen')
+      }else{
+        $box.width(1200).removeClass('isSmallScreen');
+      }
+    }
+  </script>
+  <script
+    type="text/javascript"
+    src="../Home/js/common/pcb_layout_vue.js"
+  ></script>
+</block>

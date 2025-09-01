@@ -1,0 +1,112 @@
+<extend name="Base/common"/>
+
+<block name="body">
+
+
+<link rel="stylesheet" type="text/css" href="__CSS__/newIndex/assembly.css?v=<?php echo time();?>" />
+
+<div class="assembly-details-container">
+	<div class="assembly-details-box">
+		<div class="assembly-quote-alert">
+
+
+			<h1>Thank you for your request.(Quote#{$detail.numbers})</h1>
+			<p style="padding-right: 180px;">We'll send you an email to confirm we have received your request within <span>2 minutes.</span> If you can't find the email, please reach us at <a class="green-color" href="mailTo:sales@pcbcart.com">sales@pcbcart.com</a> immediately as it's very likely that your request was failed to send.</p>
+			 
+
+			<a href="/assembly" class="continue-link">Continue to inquiry</a>
+		</div>
+	</div>
+	<div class="assembly-details-box">
+		<table id="pcb-details" class="details-table" style="margin-bottom: 0;">
+			<caption style="padding: 20px 0; cursor: pointer;">PCB Specifications</caption>
+			<tbody>
+				<tr>
+					<foreach name="detail.pcb_options_encode" item='vol'>
+					<?php if($key % 2 == 0 && $key != 0){ ?></tr><tr><?php } ?>
+					<td width="25%">{$vol->name}</td>
+					<td width="25%">{$vol->text}</td>
+				  </foreach>
+				</tr>
+			</tbody>
+		</table>
+		<hr>
+		<table class="details-table">
+			<caption>Assembly</caption>
+			<tbody>
+				<tr>
+					<td width="25%">Custom Testing </td>
+					<td width="25%">{$detail.custom_testing}</td>
+					<td width="25%">IC Programming </td>
+					<td width="25%">{$detail.ic_programming}</td>
+				</tr>
+				<tr>
+					<td>Assembly Side(s) </td>
+					<td>{$detail.assembly_side}</td>
+					<td></td>
+					<td></td>
+				</tr>
+			</tbody>
+		</table>
+		<hr>
+		<table class="details-table bg">
+			<caption>Ralate Documents</caption>
+			<thead>
+				<tr>
+					<th width="20%">Item</th>
+					<th width="40%">Original File</th>
+					<th width="40%">Final File</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="dark">Bom File</td>
+					<td><a href="javascript:;" target="_blank">{$detail.bom_file.name}</a></td>
+					<td><a href="javascript:;" target="_blank">{$detail.admin_bom_file.name}</a></td>
+					<!-- <td><a href="/file/download/id/{$detail.bom_file.id}" target="_blank">{$detail.bom_file.name}</a></td>
+					<td><a href="/file/dl/code/{$detail.admin_bom_file.md5}" target="_blank">{$detail.admin_bom_file.name}</a></td> -->
+				</tr>
+
+				<?php 
+					$bom_file1 = $detail['bom_file1'];  if(!empty($bom_file1)){ 
+				?>
+				<tr>
+					<td class="dark">PCB File</td>
+					<td><a href="javascript:;" target="_blank">{$detail.bom_file1.name}</a></td>
+					<td><a href="javascript:;" target="_blank">{$detail.admin_bom_file1.name}</a></td>
+					<!-- <td><a href="/file/dl/code/{$detail.bom_file1.md5}" target="_blank">{$detail.bom_file1.name}</a></td>
+					<td><a href="/file/dl/code/{$detail.admin_bom_file1.md5}" target="_blank">{$detail.admin_bom_file1.name}</a></td> -->
+				</tr>
+				<?php } ?>
+				<?php  
+					$bom_file2 = $detail['bom_file2']; 
+					if(!empty($bom_file2)){ 
+				?>
+				<tr>
+					<td class="dark">Other File</td>
+					<td><a href="javascript:;" target="_blank">{$detail.bom_file2.name}</a></td>
+					<td><a href="javascript:;" target="_blank">{$detail.admin_bom_file2.name}</a></td>
+					<!-- <td><a href="/file/dl/code/{$detail.bom_file2.md5}" target="_blank">{$detail.bom_file2.name}</a></td>
+					<td><a href="/file/dl/code/{$detail.admin_bom_file2.md5}" target="_blank">{$detail.admin_bom_file2.name}</a></td> -->
+				</tr>
+				<?php } ?>
+				
+				<?php 
+					$bom_file3 = $detail['bom_file3']; 
+					if(!empty($bom_file3)){ 
+				?>
+				<tr>
+					<td class="dark">Other File</td>
+					<td><a href="javascript:;" target="_blank">{$detail.bom_file3.name}</a></td>
+					<td><a href="javascript:;" target="_blank">{$detail.admin_bom_file3.name}</a></td>
+					<!-- <td><a href="/file/dl/code/{$detail.bom_file3.md5}" target="_blank">{$detail.bom_file3.name}</a></td>
+					<td><a href="/file/dl/code/{$detail.admin_bom_file3.md5}" target="_blank">{$detail.admin_bom_file3.name}</a></td> -->
+				</tr>
+				<?php } ?>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+
+</block>

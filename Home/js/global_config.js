@@ -1,0 +1,1 @@
+var GLOBAL_CONFIG={"domains":{"main":"http:\/\/www.pcbcart.com","static":"http:\/\/www.pcbcart.com","api":"http:\/\/api.pcbcart.com","img":"http:\/\/www.pcbcart.com"}};

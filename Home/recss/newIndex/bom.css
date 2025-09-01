@@ -1,0 +1,587 @@
+body {
+  background: #fcfcfc; }
+
+input, input:focus, input:hover {
+  outline: none; }
+
+#bom_loading_box {
+  display: none;
+  width: 1000px;
+  height: 300px;
+  margin: 75px auto;
+  background: url(../../images/load/quo_load_25.gif) center center no-repeat;
+  text-align: center;
+  line-height: 370px;
+  color: #848684; }
+
+#bom_file_upload_form {
+  display: none;
+  width: 1000px;
+  padding: 0;
+  margin: auto;
+  overflow: hidden; }
+  #bom_file_upload_form .file-name {
+    font-size: 20px;
+    font-weight: 400;
+    text-align: left;
+    color: #565656;
+    margin: 34px 0 16px 16px; }
+  #bom_file_upload_form .bom-file-form-box {
+    width: 1000px;
+    background: #fff;
+    margin: 0 auto;
+    padding: 35px 25px 45px;
+    border: 1px solid #dcdcdc; }
+    #bom_file_upload_form .bom-file-form-box .title {
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 34px;
+      font-weight: 400;
+      color: #565656; }
+      #bom_file_upload_form .bom-file-form-box .title p {
+        font-size: 14px;
+        margin: 6px 0 0 0;
+        color: #7f7e7e;
+        text-align: center; }
+        #bom_file_upload_form .bom-file-form-box .title p a {
+          color: #4777c6; }
+          #bom_file_upload_form .bom-file-form-box .title p a:hover {
+            color: #4878D6; }
+    #bom_file_upload_form .bom-file-form-box .type-title {
+      padding-left: 37.3%;
+      font-size: 14px;
+      color: #8a8a8a;
+      margin-bottom: 14px; }
+    #bom_file_upload_form .bom-file-form-box .form-comp {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 25px; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .err-text {
+        color: #ff4400;
+        font-size: 13px;
+        display: none; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .left, #bom_file_upload_form .bom-file-form-box .form-comp .right {
+        float: left; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .left {
+        width: 36%;
+        text-align: right; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .text {
+        color: #8a8a8a;
+        font-size: 14px;
+        line-height: 35px; }
+        #bom_file_upload_form .bom-file-form-box .form-comp .text em {
+          color: #ff4400;
+          padding: 0 20px 0 0;
+          display: inline-block;
+          position: relative;
+          top: 3px; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .comp select {
+        width: 264px;
+        height: 33px;
+        line-height: 33px;
+        color: #565656;
+        border: 1px solid #c2c2c2;
+        background: #fcfcfd;
+        padding-left: 8px; }
+        #bom_file_upload_form .bom-file-form-box .form-comp .comp select:focus {
+          outline: none; }
+        #bom_file_upload_form .bom-file-form-box .form-comp .comp select.err {
+          border-color: #ff4400;
+          background: #FFF4F0; }
+      #bom_file_upload_form .bom-file-form-box .form-comp .right {
+        width: 60%; }
+  #bom_file_upload_form .bom-footer-btn-group {
+    text-align: center;
+    margin: 40px auto 150px; }
+    #bom_file_upload_form .bom-footer-btn-group .new-btn {
+      width: 252px;
+      height: 44px;
+      line-height: 44px;
+      font-size: 18px;
+      padding: 0; }
+
+#bom_tool_form {
+  display: none;
+  width: 100%;
+  padding: 10px 20px; }
+  #bom_tool_form .awasome-select {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    background: #FCFCFC url("../../images/bom/dow_1_1.png") no-repeat right center;
+    font-size: 13px;
+    width: 108px;
+    border: 0px solid #c8c8c8;
+    height: 36px;
+    line-height: 36px; }
+  #bom_tool_form .awasome-select .awasome-select-text {
+    display: block;
+    width: 100%;
+    height: 36px;
+    line-height: 36px;
+    overflow: hidden;
+    border: 0;
+    outline: 0;
+    background: none;
+    cursor: pointer;
+    color: #7b7b7b;
+    padding: 0 10px; }
+    #bom_tool_form .awasome-select .awasome-select-text:hover {
+      background: rgba(0, 0, 0, 0.05); }
+  #bom_tool_form .awasome-select-list {
+    width: 100%;
+    display: none;
+    position: absolute;
+    left: -1px;
+    top: 34px;
+    overflow: hidden;
+    background-color: #fff;
+    height: auto;
+    border: 0px solid #bbb;
+    border-top: 0;
+    z-index: 9999;
+    color: #7b7b7b; }
+  #bom_tool_form .awasome-select-list li {
+    height: 36px;
+    line-height: 36px;
+    overflow: hidden;
+    padding: 0 10px;
+    cursor: pointer; }
+  #bom_tool_form .awasome-select-list li.on, #bom_tool_form .awasome-select-list li:hover {
+    background-color: #f2f2f2;
+    color: #000000; }
+  #bom_tool_form .bom-tool-wrap {
+    width: 100%;
+    border: 1px solid #e8e8e8; }
+  #bom_tool_form .bom-tool-body, #bom_tool_form .bom-tool-head, #bom_tool_form .bom-tool-footer {
+    width: 100%; }
+  #bom_tool_form .bom-tool-head {
+    padding: 15px 40px;
+    background: #fff;
+    overflow: hidden;
+    height: 70px;
+    line-height: 40px;
+    z-index: 99;
+    position: relative;
+    top: 0;
+    max-width: calc(100vw - 59px); }
+    #bom_tool_form .bom-tool-head .bom-name-box {
+      overflow: hidden;
+      width: 600px;
+      float: left; }
+      #bom_tool_form .bom-tool-head .bom-name-box .focus {
+        visibility: hidden; }
+      #bom_tool_form .bom-tool-head .bom-name-box a {
+        display: inline-block;
+        height: 38px;
+        line-height: 38px;
+        margin-left: 20px;
+        font-size: 16px;
+        color: #9a9a9a; }
+        #bom_tool_form .bom-tool-head .bom-name-box a:hover {
+          color: #2ab073; }
+      #bom_tool_form .bom-tool-head .bom-name-box .input-times-group {
+        width: auto;
+        height: 40px;
+        position: relative;
+        float: left; }
+        #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName {
+          position: absolute;
+          top: 1px;
+          left: 0px;
+          background: #eee;
+          border: 1px solid #eee;
+          z-index: -1; }
+        #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"], #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName {
+          width: auto;
+          height: 38px;
+          line-height: 37px;
+          background: none;
+          border: 1px solid #fff;
+          font-size: 16px;
+          color: #4777c6;
+          padding-left: 12px;
+          padding-right: 35px; }
+          #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"]:hover, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName:hover {
+            background: #F8F8F8; }
+          #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"]:focus, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"].active, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName:focus, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName.active {
+            border-color: #97d3b8;
+            background: none; }
+          #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"]:hover, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"]:focus, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group input[type="text"].active, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName:hover, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName:focus, #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .copyName.active {
+            outline: none;
+            color: #565656; }
+        #bom_tool_form .bom-tool-head .bom-name-box .input-times-group .js-empty {
+          position: absolute;
+          right: 10px;
+          top: 10px;
+          display: block;
+          width: 21px;
+          height: 21px;
+          cursor: pointer;
+          background: url(../../images/bom_icos.png) -18px -2px no-repeat; }
+    #bom_tool_form .bom-tool-head .bom-cart-group {
+      float: right;
+      width: calc(100% - 600px);
+      text-align: right;
+      color: #565656;
+      position: relative; }
+      #bom_tool_form .bom-tool-head .bom-cart-group input {
+        width: 54px;
+        height: 38px;
+        line-height: 38px;
+        background: none;
+        border: 1px solid #e7e7e7;
+        color: #565656;
+        padding: 0;
+        margin: 0 20px;
+        text-align: center;
+        color: #565656; }
+        #bom_tool_form .bom-tool-head .bom-cart-group input:focus {
+          outline: none; }
+      #bom_tool_form .bom-tool-head .bom-cart-group .fuc-btn {
+        margin-right: 20px; }
+      #bom_tool_form .bom-tool-head .bom-cart-group .total {
+        font-size: 26px;
+        color: #ff8207;
+        display: inline-block;
+        min-width: 180px;
+        text-align: center; }
+        #bom_tool_form .bom-tool-head .bom-cart-group .total.smf {
+          font-size: 22px;
+          margin-left: 20px; }
+        #bom_tool_form .bom-tool-head .bom-cart-group .total font {
+          font-size: 14px;
+          display: inline-block;
+          color: #F5B475; }
+      #bom_tool_form .bom-tool-head .bom-cart-group .subtotal-loading {
+        vertical-align: top;
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        display: inline-block;
+        min-width: 440px;
+        height: 40px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.8) url(../../images/load/quo_load_25.gif) center center no-repeat; }
+      #bom_tool_form .bom-tool-head .bom-cart-group .new-btn {
+        padding: 0;
+        width: 150px;
+        text-align: center;
+        border-radius: 2px;
+        font-size: 16px; }
+  #bom_tool_form .bom-tool-body .bom-tool-table {
+    width: 100%;
+    font-size: 14px; }
+    #bom_tool_form .bom-tool-body .bom-tool-table thead tr th {
+      height: 35px;
+      line-height: 35px;
+      font-weight: 400;
+      padding-left: 25px;
+      font-size: 14px;
+      text-align: left;
+      border-right: 1px solid #d9d9d9; }
+      #bom_tool_form .bom-tool-body .bom-tool-table thead tr th:last-child {
+        border-right: none; }
+      #bom_tool_form .bom-tool-body .bom-tool-table thead tr th:first-child {
+        border-right: none; }
+      #bom_tool_form .bom-tool-body .bom-tool-table thead tr th.nbr {
+        border-right: none; }
+      #bom_tool_form .bom-tool-body .bom-tool-table thead tr th.npl {
+        padding-left: 0; }
+      #bom_tool_form .bom-tool-body .bom-tool-table thead tr th.center {
+        text-align: center; }
+    #bom_tool_form .bom-tool-body .bom-tool-table thead tr.deep-bg {
+      color: #565656;
+      background: #dfdfdf;
+      border-bottom: 1px solid #fff; }
+    #bom_tool_form .bom-tool-body .bom-tool-table thead tr.light-bg {
+      color: #8a8a8a;
+      background: #f6f6f6; }
+    #bom_tool_form .bom-tool-body .bom-tool-table tbody tr {
+      border-bottom: 1px solid #d9d9d9; }
+      #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td {
+        height: 55px;
+        vertical-align: middle;
+        padding-left: 25px;
+        text-align: left;
+        border-right: 1px solid #d9d9d9;
+        color: #565656;
+        position: relative; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.center {
+          text-align: center; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .danger-text {
+          color: #ff0736; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.right {
+          text-align: right; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.npl {
+          padding-left: 0; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.pr20 {
+          padding-right: 20px; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.nbr {
+          border-right: none; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.p25 {
+          padding: 0 25px; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td select {
+          width: 100%;
+          padding: 0 8px;
+          height: 30px;
+          border: none;
+          background: #FCFCFC; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td select:hover {
+            background: #fff; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td:last-child {
+          border-right: none; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.body-times span {
+          display: block;
+          width: 18px;
+          height: 17px;
+          background: url(../../images/bom_icos.png) 0px 0px no-repeat;
+          margin: 0 auto;
+          cursor: pointer; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .coner-label {
+          display: inline-block;
+          background: none;
+          width: 16px;
+          height: 16px;
+          font-size: 12px;
+          text-align: center;
+          line-height: 16px;
+          border-radius: 50%;
+          color: #2AB073;
+          letter-spacing: -1px;
+          margin-left: -19px;
+          margin-right: 5px; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.qty input {
+          width: 53px;
+          text-align: center;
+          height: 33px;
+          line-height: 33px;
+          font-size: 13px;
+          background: #fff;
+          border: 1px solid #e9e9e9; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.mpn .mpn-number {
+          font-size: 14px;
+          font-weight: 400;
+          margin: 0; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.mpn .company {
+          font-size: 12px;
+          color: #8a8a8a; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.description {
+          word-break: break-all; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.description p {
+            margin: 0; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.offer-list-par {
+          cursor: pointer; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.offer-list-par em.arrow {
+            border: none;
+            background: url(../../images/new-cart-arrow.png) -5px 0px no-repeat;
+            width: 15px;
+            height: 14px;
+            position: absolute;
+            right: 10px;
+            top: 18px; }
+            #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.offer-list-par em.arrow.hover {
+              background-position: -27px 0; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.offer-list-par:hover {
+            background-color: #E4E4E4; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku .seller {
+          font-size: 14px;
+          font-weight: 400;
+          margin: 0; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku .company {
+          font-size: 12px;
+          color: #8a8a8a; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku p {
+          line-height: 1em;
+          margin: 0;
+          color: #8a8a8a;
+          font-size: 12px; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku p.danger-text {
+            color: #ff0736; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku p.sku {
+            margin: 2px 0; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td.sku p.float-left {
+            float: left;
+            width: 90px; }
+        #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .offer-list {
+          position: absolute;
+          z-index: 99;
+          left: 0;
+          top: 55px;
+          background: #EFEFEF;
+          width: 100%;
+          border-bottom: 1px solid #ddd;
+          display: none;
+          max-height: 192px;
+          overflow-y: auto;
+          overflow-x: hidden; }
+          #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .offer-list-item {
+            padding: 10px 10px 10px 25px;
+            border-bottom: 1px dotted #ddd;
+            cursor: pointer;
+            height: 64px;
+            overflow: hidden; }
+            #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .offer-list-item:hover {
+              background-color: #F6F6F6; }
+            #bom_tool_form .bom-tool-body .bom-tool-table tbody tr td .offer-list-item:last-child {
+              border-bottom: none; }
+  #bom_tool_form .bom-tool-footer {
+    padding: 24px 42px;
+    position: relative; }
+    #bom_tool_form .bom-tool-footer .isSamePartAlert {
+      display: none;
+      position: absolute;
+      width: 230px;
+      top: -19px; }
+      #bom_tool_form .bom-tool-footer .isSamePartAlertArrow {
+        position: absolute;
+        border-width: 5px;
+        border-bottom-width: 0;
+        display: block;
+        top: 39px;
+        left: 110px;
+        border-style: solid;
+        border-color: #FFFFFF;
+        border-top-color: rgba(0, 0, 0, 0.75); }
+      #bom_tool_form .bom-tool-footer .isSamePartAlertBox {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #ddd;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        line-height: 40px; }
+    #bom_tool_form .bom-tool-footer input {
+      height: 38px;
+      line-height: 38px;
+      border: 1px solid #e7e7e7;
+      color: #9d9d9d;
+      display: inline-block;
+      margin-right: 15px;
+      ime-mode: disabled; }
+      #bom_tool_form .bom-tool-footer input:focus {
+        border-color: #97d3b8; }
+      #bom_tool_form .bom-tool-footer input.a {
+        width: 230px;
+        padding-left: 10px; }
+      #bom_tool_form .bom-tool-footer input.b {
+        width: 53px;
+        padding-left: 10px; }
+    #bom_tool_form .bom-tool-footer .add-part {
+      display: inline-block;
+      width: 130px;
+      height: 40px;
+      border-radius: 2px;
+      cursor: not-allowed;
+      line-height: 40px;
+      text-align: center;
+      color: #fff;
+      background: #aaaaaa; }
+      #bom_tool_form .bom-tool-footer .add-part.active {
+        background: #2ab073;
+        cursor: pointer; }
+    #bom_tool_form .bom-tool-footer img {
+      position: absolute;
+      top: 35px;
+      left: 243px;
+      opacity: 0.75; }
+    #bom_tool_form .bom-tool-footer .no-result {
+      position: absolute;
+      left: 42px;
+      top: 65px;
+      border: 1px solid #e8e8e8;
+      width: auto;
+      width: 230px;
+      color: #565656;
+      background-color: #FFE2C5;
+      padding: 10px;
+      height: 90px; }
+    #bom_tool_form .bom-tool-footer .search-result {
+      position: absolute;
+      left: 42px;
+      top: 64px;
+      border: 1px solid #eaeaea;
+      width: auto;
+      height: 300px;
+      overflow-y: auto;
+      min-width: 230px;
+      background: #fff; }
+      #bom_tool_form .bom-tool-footer .search-result li {
+        cursor: pointer; }
+        #bom_tool_form .bom-tool-footer .search-result li a {
+          padding: 5px 10px;
+          color: #565656;
+          display: block; }
+          #bom_tool_form .bom-tool-footer .search-result li a strong {
+            font-weight: 600;
+            color: #2ab073; }
+          #bom_tool_form .bom-tool-footer .search-result li a span {
+            display: block;
+            color: #a8a8a8; }
+          #bom_tool_form .bom-tool-footer .search-result li a:hover {
+            background: #f0f0f0; }
+        #bom_tool_form .bom-tool-footer .search-result li.active a {
+          background: #f0f0f0; }
+
+.innerUploadBom {
+  width: 100%;
+  overflow: hidden; }
+  .innerUploadBomBox {
+    width: 900px;
+    padding: 40px 0;
+    margin: 0 auto;
+    overflow: hidden; }
+    .innerUploadBomBox .left, .innerUploadBomBox .right {
+      float: left;
+      width: 50%; }
+    .innerUploadBomBox .mainText {
+      text-align: left;
+      padding-top: 6px; }
+      .innerUploadBomBox .mainText h2 {
+        font-size: 20px;
+        color: #565656;
+        font-weight: 400;
+        margin: 0 0 4px; }
+      .innerUploadBomBox .mainText p {
+        color: #989898;
+        margin-bottom: 0;
+        line-height: 1em;
+        margin-top: 0; }
+    .innerUploadBomBox .startEmptyBom {
+      text-align: center;
+      line-height: 40px; }
+      .innerUploadBomBox .startEmptyBom .uploadNewFile, .innerUploadBomBox .startEmptyBom .or, .innerUploadBomBox .startEmptyBom .creatBom {
+        float: left;
+        height: 40px; }
+      .innerUploadBomBox .startEmptyBom .creatBom {
+        margin-left: 20px; }
+      .innerUploadBomBox .startEmptyBom .uploadNewFile {
+        position: relative;
+        width: 150px; }
+        .innerUploadBomBox .startEmptyBom .uploadNewFile .uploadify {
+          left: 0;
+          top: 8px;
+          line-height: 50px; }
+        .innerUploadBomBox .startEmptyBom .uploadNewFile .upload-status {
+          margin: 0;
+          position: absolute;
+          top: 38px;
+          font-size: 13px;
+          color: #929292;
+          width: 400px;
+          line-height: 1em;
+          text-align: left; }
+
+.new-btn {
+  display: inline-block;
+  padding: 4px 6px;
+  color: #fff;
+  background: #ff8207;
+  border-radius: 3px; }
+  .new-btn:hover {
+    background: #f57c05;
+    color: #fff; }
+  .new-btn.xl {
+    padding: 10px 30px; }
+
+/*# sourceMappingURL=bom.css.map */

@@ -1,0 +1,2157 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1,user-scalable=no">
+<meta name="renderer" content="webkit">
+<title>{$title}</title>
+<META name="description" content="{$content}" />
+<if condition="$keywords neq null">
+  <META name="keywords" content="{$keywords}">
+</if>
+<if condition="$canonical">
+  <link rel="canonical" href="{$canonical}" />
+</if>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-800365818"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'AW-800365818');
+</script>
+<!-- Start of Bing Code -->
+
+<!-- Google Tag Manager -->
+<script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-TCFBJN');</script>
+<!-- End Google Tag Manager -->
+<link href="../Home/css/dist/vendor.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../Home/css/style.css?v={:time()}" rel="stylesheet" type="text/css" media="all" />
+<link href="../Home/css/newIndex/index.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../Home/css/newIndex/mob.css" rel="stylesheet" type="text/css" media="all" />
+
+<!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+<script src="__STATIC__/bootstrap/js/html5shiv.js"></script>
+<![endif]-->
+<block name="style"></block>
+<!--[if lt IE 9]>
+<script type="text/javascript" src="__STATIC__/jquery-1.10.2.min.js"></script>
+<![endif]-->
+<!--[if gte IE 9]><!-->
+<!--[if lt IE 9]>
+  <script src="__JS__/core/html5shiv.min.js"></script>
+  <script src="__JS__/core/respond.min.js"></script>
+  <style>
+    .reveal-modal-bg{filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#cc000000,endColorstr=#cc000000);}
+  </style>
+  <![endif]-->
+<!--<![endif]-->
+<!-- 页面header钩子，一般用于加载插件CSS文件和代码 -->
+<script type="text/javascript" src="../Home/js/core/jquery.min.js"></script>
+<script type="text/javascript">
+  if (typeof jQuery == 'undefined') {
+    document.write('<scri' + 'pt src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></s' + 'cript>');
+  };
+</script>
+
+<!-- Facebook Pixel Code -->
+<script>
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () {
+      n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+    };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+    n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v; s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s)
+  }(window, document, 'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '328228098551946');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=328228098551946&ev=PageView&noscript=1" /></noscript>
+<!-- End Facebook Pixel Code -->
+
+
+</head>
+<body>
+	<!-- 头部 -->
+	<div id="pre-loading"></div>
+<div id="windowLoad">
+  <if condition="$site_notify neq null">
+  <div class="notice-ads-container" data-name="userAdsClose-2020-1-30">
+    <div class="notice-ads container">
+      
+      {$site_notify}
+      
+      <div class="user-close"></div>
+      </div>   
+  </div>
+  </if>
+
+  <div class="sep-container clearfix ">
+    <div class="info lf container"> 
+      <span><i class="glyphicon glyphicon-earphone"></i>+86-571-89730990, +86-571-89730991</span>
+      <span><i class="glyphicon glyphicon-envelope"></i><a href="mailto:sales@pcbcart.com">sales@pcbcart.com</a>,<a href="mailto:tech@pcbcart.com">tech@pcbcart.com</a></span>
+    </div>
+  </div>
+
+  <div id="navbar">
+    <div class="container p-0">
+      <div class="not-mob">
+        <a class="new-logo" href="https://www.pcbcart.com">
+        <img src="../Home/images/newIndex/pcbcart_logo.png" alt="" title="PCBCART" style="width:146px">
+        </a>
+        
+        <ul class="main-nav">
+        <foreach name="menuList" item="vo">
+          <li class="drop-nav">
+          <if condition=" in_array($key,array(0,1,2,3,4))">
+            <a class="active first-nav" href="{$vo.url}" >{$vo.title}<i class="main_menu_arrow glyphicon glyphicon-triangle-bottom"></i></a>
+            <else/>
+            <a class="active first-nav hot-nav" href="{$vo.url}" >{$vo.title}<i class="main_menu_arrow glyphicon glyphicon-triangle-bottom"></i></a>
+          </if>
+          <!--second list-->
+          <if condition=" in_array($key,array(0,1,3,4))">
+            <div class="second-nav">
+              <dl class="pcb">
+                <foreach name="vo._child" item="sub">
+                  <dt class="drop-nav-title"><a href="{$sub.url}">{$sub.title}
+                    <if condition="$sub.title eq 'BGA Assembly'">
+                      <span class="nav-hot">NEW</span>
+                    </if>
+                    <if condition="$sub.title eq 'PCB Layout' && $sub.url!='/pcb-layout'">
+                      <span style="left: 84px" class="nav-hot">NEW</span>
+                    </if>
+                  </a></dt>
+                </foreach>
+              </dl>
+            </div>
+            
+            <elseif condition="$key eq 2"/>
+              <div class="second-nav">
+                  <dl class="pcb">
+                    <foreach name="vo._child" item="sub">
+                      <dt class="drop-nav-title">
+                        <a href="{$sub.url}">{$sub.title}</a>
+                        <div class="third-nav">
+                          <dl class="pcb">
+                              <foreach name="sub._child" item="son">
+                                  <dd><a href="{$son.url}">{$son.title}</a></dd>
+                              </foreach>
+                            </dl>
+                        </div>
+                      
+                      </dt>
+                    </foreach>
+                  </dl>
+                </div>
+            <else/>
+              <div class="quote-nav ">
+                <div class="quote-nav-right">
+                  <foreach name="vo._child" item="sub" key="index">
+                    <if condition="$index lt 5">
+                    
+                      <if condition="$index eq 4">
+                          <div class="hot-box"><a href="{$sub.url}">{$sub.title}</a><span class="nav-hot">HOT</span></div> 
+                      <else/>   
+                          <div ><a href="{$sub.url}">{$sub.title}</a></div>
+                      </if>
+                    </if>
+                  </foreach>
+                </div>
+                <div class="quote-nav-left">
+                  <foreach name="vo._child" item="sub">
+                    <if condition="$key gt 4">
+                      <div ><a href="{$sub.url}">{$sub.title}</a></div>
+                    </if>
+                  </foreach>
+              </div>
+              </div>
+            
+            </if>
+          </li>
+          </foreach>
+        </ul>
+
+        <div class="user-nav">
+          <ul class="nologin" id="login-before" style="display: block">
+            <li><a class="login-style" href="javascript:;" data-reveal-id="login-box" data-animation="fade" id="login-btn-top">Login</a></li>
+            <li><a class="login-style login-sign-up" href="{:U('user/register')}" >Sign Up</a></li>
+          </ul>
+          <ul class="login" id="login-after">
+            <li class="user-staff">
+            <a class="user_header" href="/profile/modify?type=1"></a>
+            <div class="user-list-box">
+              <ul class="user-list">
+                <li><a href="/user/order_list.html">My Order</a></li>
+                <li><a href="/user/quote_list.html">My Quote</a></li>
+                <li><a href="/profile/modify.html?type=1">Profile</a></li>
+                <li class="line"></li>
+                <li><a id="logout" href="{:U('user/logout')}">Log Out</a></li>
+              </ul>
+            </div>
+            </li>
+            <li class="nav-login-cart">
+            <div class="nav-cart">
+              <a id="cart_id" class="shipping_cart" href="https://www.pcbcart.com/cart/index.html" alt="PCBCART shopping cart" title="Cart">
+                <span id="shop-total"></span>
+                cart</a>
+            </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+	<!-- /头部 -->
+	
+	<!-- 主体 -->
+	
+
+
+    <link rel="stylesheet" type="text/css" href="../Home/css/newIndex/assembly.css?v=<?php echo time();?>" />
+    <style>
+      .error-option {
+        border-color: #f40 !important;
+      }
+      .hiddenLable {
+        visibility:  hidden;
+      }
+      .option-alert-text {
+        color: #999; margin-top: 8px;
+      }
+      .ftext {
+        float: left;
+          width: 100%;
+          margin-top: -6px;
+      }
+      [v-cloak] {
+            display: none;  }
+    </style>
+    <div class="assembly-container">
+      <form id="appForm">
+        <input type="hidden" name="unit" value="{$context.unit}">
+        <input type="hidden" name="currency" value="{$context.currency}">
+        <input v-if="quote_id" type="hidden" name="quote_id" :value="quote_id" />
+        <div class="assembly-box timeline-box">
+          <ul class="assembly-process">
+            <li class="active">
+              <span class="cycle"></span>
+              <span class="line"></span>
+              Submit inquiry
+            </li>
+            <li>
+              <span class="cycle"></span>
+              <span class="line"></span>
+              Receive quotation
+            </li>
+            <li>
+              <span class="cycle"></span>
+              <span class="line"></span>
+              Confirm PCB
+            </li>
+            <li>
+              <span class="cycle"></span>
+              <span class="line"></span>
+              Create order
+            </li>
+          </ul>
+        </div>
+        <div id="small-screen-box" class="wrap">
+          <div class="assembly-box">
+            <div class="body-form">
+              <h1 >Advanced PCB Manufacturing Cost Calculator</h1>
+              <p class="assembly-description">
+                  Request quotation of Flex PCBs, Flex-rigid PCBs, Aluminum PCBs, Rogers PCBs or other advanced PCBs? Submit your PCB spec and files here! Free and non-obligation quotation will be sent within 24-48 hours!<br/>
+                  For FR4, HDI, High-TG, Thick Copper and Halogen-free PCBs quote, use our <a href="/quote.html">Standard PCB Price Calculator</a>  to get PCB prices within seconds!
+              </p>
+              <div id="advancePCB">
+                <div v-show="fetching" class="fetch-loading">
+                  <img src="../Home/quote_product.gif" alt="">
+                </div>
+                <div v-show="!fetching" class="option-body pure-g">
+                <input type="hidden" name="currency" :value="currency.sign">
+                <input type="hidden" name="unit" :value="size.sign">
+                <input type="hidden" name="pcb_rate" :value="pcbRate" />
+                <div v-for="(option, key) in pcbOptions" :key="key" v-if="!option.hidden" :class="[option.name == 'PCB_QUANTITY' ? 'qty' : '']" class="ipt option pure-u-1-1">
+                  <div v-if="option.type == 'SelectBox'">
+                    <input type="hidden" :name="'product_options['+key+'][name]'" :value="option.text">
+                    <input type="hidden" :name="'product_options['+key+'][text]'" :value="option.defaultText">
+                    <input type="hidden" :name="'product_options['+key+'][value]'" :value="option.defaultValue">
+                    <label>
+                      $[option.text]$
+                      <span v-if="option.title && option.title.length > 0" :data-title="option.title"></span>
+                    </label>
+                    <div :data-name="key" class="option-box">		
+                      <div @click="optionSelect(key, j)" v-for="(select, j) in option.options" :key="j" :class="option.defaultText == select.option ? 'active option-child':'option-child'"> <i v-if="option.isColor && select.option != 'none'" :class="'color ' + select.option "></i> $[select.option]$</div>
+                      <div v-if="option.isOther" @click="otherSelect($event, key)" :class="[option.defaultText == 'Other' ? 'active' : '']" class="option-child other-option">Other</div>
+                      <div v-if="option.isOther && option.defaultText == 'Other'" ref="ipt" class="other-div required">
+                        <input :class="option.validateType ? 'other-input required['+option.validateType+']' : 'other-input required'" type="text" :data-name="key" v-on:keyup="validate($event, option.defaultValue)" v-model="option.defaultValue">
+                        <span v-if="key == 'PCB_MATERIAL_LAYERS'">layer</span>
+                        <span v-if="key == 'PCB_THICKNESS' || key == 'PCB_COPPER_WEIGHT' || key == 'PCB_OUTER_LAYER' || key == 'PCB_INNER_LAYER'">$[option.sign]$</span>
+                        <input v-if="option.sign" type="hidden" :name="'product_options['+key+'][unit]'" :value="option.sign">
+                        <input v-if="key == 'PCB_MATERIAL_LAYERS'" type="hidden" :name="'product_options['+key+'][unit]'" value="layer">
+    
+                      </div> 
+                      <div v-if="key == 'PCB_SOLDERMASK_COLOR' && pcbOptions['PCB_TYPE'].defaultText == 'Flex-rigid PCB'" class="option-alert-text ftext">rigid + flex color</div>
+                    </div>
+                  </div>
+                  <div v-if="option.type == 'Text'">
+                    <label :class="[option.hiddenLabel ? 'hiddenLable' : '']"> <em v-if="option.validate"></em>
+                      $[option.text]$
+                      <span v-if="option.title && option.title.length > 0" :data-title="option.title"></span>
+                    </label>
+                    <div v-if="option.name == 'PCB_BOARD_SIZE_W'" class="option-box inputs">
+                      <div class="option-box">
+                        <div class="board">
+                          <input type="hidden" name="product_options[PCB_BOARD_SIZE_W][name]" value="Board Size (width)">
+                          <input v-on:keyup="validate($event, width, 'size')" name="product_options[PCB_BOARD_SIZE_W][value]" type="text" v-model="width" class="required[number]"> <i class="board-unit">$[size.sign]$</i>
+                        </div>
+                        <div class="board text">*</div>
+                        <div class="board">
+                          <input type="hidden" name="product_options[PCB_BOARD_SIZE_W][name]" value="Board Size (height)">
+                          <input v-on:keyup="validate($event, length, 'size')" name="product_options[PCB_BOARD_SIZE_H][value]" class="required[number]" v-model="length" type="text"> <i class="board-unit">$[size.sign]$</i>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else-if="option.name == 'PCB_QUANTITY'" class="option-box inputs">
+                      <div v-for="(list, i) in quantity" :key="i" class="qty-box">
+                        <input class="required[int]" type="text" v-on:keyup="validate($event, list.value, 'intNumber')" v-model="list.value" name="quantity[]">
+                        <i @click="removeQuantityIpt(i)" v-if="i != 0" class="remove other"></i>
+                      </div>
+                      <a id="add-quantity" @click="addQuantityIpt" class="add other" href="javascript:;">+</a>
+                    </div>
+                    <div v-else-if="option.name == 'PCB_PART_NUMBER'" class="option-box inputs">
+                      <input style="width: 200px;" type="text" name="bom_name" v-on:keyup="validate($event, partNumber)" v-model="partNumber" class="required">
+                    </div>
+                    <div v-else class="option-box inputs">
+                      <input type="text" :name="'product_options['+key+'][value]'" :placeholder="option.hiddenLabel ? option.text : ''" v-model="option.defaultValue">
+                      <input type="hidden" :name="'product_options['+key+'][name]'" :value="option.text">
+                      <div v-if="key == 'PCB_STIFFENER_THICKNESS'" class="option-alert-text">If exist stiffener, please design them in your file.</div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <input type="hidden" name="quote_type" value="1" >
+              </div>
+            </div>
+            
+          </div>
+          <div class="quote-shop" >
+              <div class="shop" :class="quoteBarFixed == true ? 'fixedbox' : ''">
+                  <h2>Upload Files </h2>
+                  <div class="bg-light upload-block">
+                      <div :class="[list.status == 0 ? 'quote-upload-file' : 'quote-upload-file ok']" v-for="(list, index) in otherFiles" :key="index" v-cloak>
+                        <div class="upload-text">
+                          <em v-if="list.require" class="text-danger">*</em> 
+                          <svg class="svg-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                          <svg class="svg-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                          <span class="texts">$[list.title]$</span>
+                          <span class="success-text text-truncate">$[list.text]$</span>
+                          <svg v-show='list.status != 0' @click="removeOtherFile($event, index)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-remove" ><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15" ></line></svg>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" :style="{width:list.process+'%'}"></div>
+                        </div>
+                        <form enctype="multipart/form-data">
+                          <input type="hidden" :value="list.value" :name="list.name" :class="[list.require ? 'required' : '']">
+                          <input @change="uploadFile($event, index)" type="file" name="download">
+                        </form>
+                      </div>
+                    </div>
+                    <span class="upload-tip">only zip,rar,xls,csv accepted</span>
+                  <h2>Basic Info</h2>
+                  <div class="user-infobox">
+                    <div class="ipt pure-u-1-1 note-box" style="margin-top: 0;">
+                      <label>Name</label>
+                      <input name="username"  v-model="userName" type="text">
+                    </div>
+                    <div class="ipt pure-u-1-1 note-box" style="margin-top: 0;">
+                      <label>Company</label>
+                      <input name="company"  v-model="company" type="text">
+                    </div>
+                    
+                    <div class="ipt pure-u-1-1 note-box" style="margin-top: 0;">	        	
+                      <label><em></em>	Country</label>		
+                      <select class="country_load"  v-model='country' @change='countryCg' name='country'>
+                        <option v-for='(option,index) in countryList' :value='option.country_code'>$[option.country]$</option>
+                      </select>        
+                    </div>       
+                    <div class="ipt pure-u-1-1 note-box isShow" style="margin-top: 0;" v-if='country_stateList'>
+                      <label><em></em>State</label>       
+                      <select  v-model='country_state' name='country_state' class='country_state_load' @change='country_stateCg'>
+                        <option v-for='(option,index) in country_stateList' :value='option'>$[option]$</option>
+                      </select>
+                    </div>
+                    <div class="ipt pure-u-1-1 note-box" style="margin-top: 0;">
+                      <label>Phone</label>
+                      <input name="phone"  v-model="phone" type="text">
+                    </div>
+                    <div class="ipt pure-u-1-1 note-box" style="margin-top: 0;">
+                      <label>Notes</label>
+                      <input name="notes" v-on:keyup="validate($event, note)" v-model="note" type="text">
+                    </div>
+                    <div class="ipt pure-u-1-1 note-box">
+                      <label>
+                        <em></em>
+                        Email
+                      </label>
+                      <input name="email" v-on:keyup="validate($event, email, 'email')" class="required[email]" v-model="email" type="text">
+                    </div>
+                  </div>
+                  <div class="submit-box">
+                     <button @click.prevent="submit()" href="javascript:;" :class="[submiting ? 'submit-quote disabled' : 'submit-quote']">Submit Quote<i v-if="submiting"></i></button>
+                  </div>
+                 
+              </div>
+            </div>
+    
+    
+        </div>
+      </form>
+    </div>
+    
+    
+    
+    
+    <div class="modal-mask">
+      <div class="modal-wrapper">
+        <div class="modal-container">
+          <div class="modal-header">
+            <h3>Notice</h3>
+          </div>
+          <div class="modal-body">
+            <i class="modal-ico"></i>
+            <span class="text">
+              Inquiry submission is successful and we will quote you within 48 hours.
+            </span>
+          </div>
+          <div class="modal-footer">
+            <!-- 				<button class="modal-default-btn cancel">Cancel</button>
+          -->
+          <button type="button" class="modal-default-btn">OK</button>
+        </div>
+        <button type="button" class="modal-default-close"></button>
+      </div>
+    </div>
+    </div>
+    
+    <script type="text/javascript" src="../Home/js/core/jquery.form.js"></script>
+    <script type="text/javascript" src="../Home/js/core/lodash.min.js"></script>
+    <script type="text/javascript" src="../Home/js/core/localStorage.js"></script>
+    <script type="text/javascript" src="../Home/js/core/vue.js"></script>
+    <script type="text/javascript" src="../Home/js/core/formdata.min.js"></script>
+    <script type="text/javascript" src="../Home/js/core/countries.js"></script>
+    <script type="text/javascript">
+      var UserStatus = {
+        islogin: '{$context.islogin}',
+        unit: '{$context.unit}',
+        currency: '{$context.currency}',
+        email: '{$context.email}',
+        phone: '{$context.phone}',
+        country: '{$context.country}',
+        company: '{$context.company}',
+        state: '{$context.state}',
+        username: '{$context.username}',
+      };
+    
+      var postData = null;
+      var postFiles = null;
+    
+    
+      autoPiexlScreen();
+      $(window).resize(function(event) {
+        autoPiexlScreen()
+      });
+    
+      function autoPiexlScreen(){
+        var $box = $('#small-screen-box');
+        $('.cart-shop').removeAttr('style');
+        if ($(window).width()<=480) {
+          $box.width(830).addClass('isSmallScreen');
+        }else if($(window).width()>480 && $(window).width() < 1580) {
+          $box.width($(window).width() - 350).addClass('isSmallScreen')
+        }else{
+          $box.width(1200).removeClass('isSmallScreen');
+        }
+      }
+    
+    
+    </script>
+    <script type="text/javascript" src="../Home/js/common/new_quotation_vue.js?v=<?php echo time();?>"></script>
+    
+    
+	<!-- /主体 -->
+
+	<!-- 底部 -->
+	<!-- 底部 -->
+<script type="text/javascript">
+  if (typeof jQuery == "undefined") {
+    document.write(
+      "<scri" +
+        'pt src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></s' +
+        "cript>"
+    );
+  }
+</script>
+
+<script src="../Home/js/core/jquery.easing.1.3.js"></script>
+<script src="../Home/js/core/unslider.min.js"></script>
+<script src="../Home/js/core/easyResponsiveTabs.js"></script>
+
+<script type="text/javascript">
+  $(function () {
+    $(".pcbhead-ads").show();
+    indexInit();
+    $("img").lazyload({
+      effect: "fadeIn",
+    });
+  });
+  function test_ga1() {
+    ga("send", {
+      hitType: "event",
+      eventCategory: "payment",
+      eventAction: "click",
+      eventLabel: "submit order",
+      non_interaction: true,
+    });
+  }
+  // 首页UI启动
+  function indexInit() {
+    tabsFuc();
+    //sliderInit();
+    $(".my-slider").unslider({
+      autoplay: true,
+      arrows: false,
+      nav: true,
+      delay: 5000,
+      animation: "fade",
+    });
+    $(".fullSlide").slide({
+      titCell: ".hd ul",
+      mainCell: ".bd ul",
+      effect: "fold",
+      autoPlay: true,
+      autoPage: true,
+      interTime: 6000,
+      trigger: "click",
+      startFun: function (i) {
+        var curLi = jQuery(".fullSlide .bd li").eq(i);
+        if (!!curLi.attr("_src")) {
+          curLi
+            .css("background-image", curLi.attr("_src"))
+            .removeAttr("_src");
+        }
+      },
+    });
+  }
+  // 首页tabs切换
+  function tabsFuc() {
+    $("#parentHorizontalTab").easyResponsiveTabs({
+      type: "default", //Types: default, vertical, accordion
+      width: "auto", //auto or any width like 600px
+      fit: true, // 100% fit in a container
+      tabidentify: "hor_1", // The tab groups identifier
+      activate: function (event) {
+        // Callback function if tab is switched
+        var $tab = $(this);
+        var $info = $("#nested-tabInfo");
+        var $name = $("span", $info);
+        $name.text($tab.text());
+        $info.show();
+      },
+    });
+    // 官网首页banner轮播
+  }
+  function sliderInit() {
+    var lilen = $(".banner-nav").find("li").size();
+    var ulwidth = lilen * 12 + (lilen - 1) * 8;
+    var winwidth = $(window).width();
+    if (winwidth < 1180) {
+      winwidth = 1180;
+    }
+    var leftpos = parseFloat(((winwidth - ulwidth) * 50) / winwidth);
+    $(".banner-nav").css("left", leftpos + "%");
+    //初始化轮播组件
+    window.slider.init($(".slide-banner"));
+  }
+  // ads init
+  function int_load() {
+    var notice_cookie = $.cookie("guoqing_note");
+    if (!notice_cookie) {
+      $("#pcb_dwj").show();
+      $(".mask").show();
+    }
+    var w_h = $(window).height();
+    $(".mask").height(w_h);
+    $("#dwj_close,.pcb-dwj .check").click(function () {
+      if ($("#check_show").is(":checked")) {
+        $.cookie("guoqing_note", "1", {
+          path: "/",
+          expires: 365,
+        });
+      }
+      $("#pcb_dwj").hide();
+      $(".mask").hide();
+    });
+  }
+
+  function cookieHandle() {
+    localStorage.setItem("cookitAgree", "cookitAgree");
+    document.getElementById("cookie-container").remove();
+  }
+  document.ready = function (callback) {
+    if (document.addEventListener) {
+      document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+          document.removeEventListener(
+            "DOMContentLoaded",
+            arguments.callee,
+            false
+          );
+          callback();
+        },
+        false
+      );
+    } else if (document.attachEvent) {
+      document.attachEvent("onreadytstatechange", function () {
+        if (document.readyState == "complete") {
+          document.detachEvent("onreadystatechange", arguments.callee);
+          callback();
+        }
+      });
+    }
+  };
+  document.ready(() => {
+    const cookitAgree = localStorage.getItem("cookitAgree");
+    if (cookitAgree) return;
+    const cookieDom = document.createElement("div");
+    cookieDom.id = "cookie-container";
+    cookieDom.innerHTML = `
+<div class="cookie-inner">
+  <div class="inner-content">
+    <h3>We value your privacy</h3>
+    <p>
+      Our website utilizes essential cookies to ensure its proper functionality. Additionally, we employ optional
+      analytics
+      <br />
+      cookies aimed at enhancing your browsing experience. For more information, please refer to our
+      <a href="/company/cookie-notice.html">Cookie Notice</a>
+    </p>
+  </div>
+  <div class="inner-operate">
+    <div onclick="cookieHandle()">Accept All</div>
+    <div onclick="cookieHandle()">Agree to essential items</div>
+  </div>
+</div>
+`;
+    document.body.appendChild(cookieDom);
+  });
+
+  $(".tab-btn").click(function () {
+    // 移除所有按钮的 active 样式
+    $(".tab-btn").removeClass("active");
+    // 当前点击的按钮添加 active 样式
+    $(this).addClass("active");
+
+    // 隐藏所有 tab 内容
+    $(".tab-content").removeClass("active");
+    // 获取 data-target 对应的 tab ID，并显示
+    var target = $(this).data("target");
+    $(target).addClass("active");
+  });
+
+  //pcblayout tab
+  $(".industry-body-tab").click(function () {
+    $(".industry-body-tab").removeClass("active");
+    $(this).addClass("active");
+
+    $(".industry-tab-content").removeClass("active");
+    var target = $(this).data("target");
+    $(target).addClass("active");
+  });
+
+  //bga tab
+  $(".standards-body-tab").click(function () {
+      $(".standards-body-tab").removeClass("active");
+      $(this).addClass("active");
+
+      $(".standards-tab-content").removeClass("active");
+      var target = $(this).data("target");
+      $(target).addClass("active");
+    });
+  
+</script>
+<!-- <div id="pages_help_box">
+<div class="top_padding not-mob">
+<div class="wrap">
+<div class="top" style="padding:2% 0% 1% 0%;">
+  <div class="process-box h_76 ">
+    <h2 id="pages-title">Capability</h2>
+  </div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<div class="main" style="padding:4% 0%;overflow:hidden;">
+<div class="about">
+</div>
+</div>
+</div>
+</div>
+<div>
+</widget>
+</widget>
+</div> -->
+<!-- [/order] }}} --><!-- [modules] {{{ --><!-- start footer -->
+<div id="footer">
+  <div class="container" style="margin-bottom: 26px">
+    <div class="row not-mob d-flex">
+      <div class="col-md-4">
+        <h4>
+          <a href="{:U('company/contact-us')}"
+            >Contact us</a
+          >
+        </h4>
+        <ul class="contact-us">
+          <li class="title">Singapore Headquarter: SOTATRONIX PTE</li>
+          <li class="sub-title">
+            <img
+              src="../Home/images/newIndex/new/email.svg"
+              alt=""
+            />
+            <a
+              style="display: inline-block"
+              href="mailto:sales@pcbcart.com"
+              >sales@pcbcart.com</a
+            >
+          </li>
+          <!-- <li>
+            <img
+              src="../Home/images/newIndex/new/phone.svg"
+              alt=""
+            />
+          </li> -->
+          <li class="title">
+            Thailand Factory: Sota Electronics Co.,Ltd.
+          </li>
+          <li class="sub-title">
+            Add: Asia Industrial Estate, Samut Prakan Province, Thailand
+          </li>
+          <li class="title">China Factory:</li>
+          <li class="sub-title">
+            Add: NO.163 Wu Chang Avenue, Yu Hang District, Hangzhou,
+            China.
+          </li>
+        </ul>
+
+        <h4 style="margin-top: 33px">Subscribe</h4>
+        <div class="email-subscribe clearfloat">
+          <form class="validate_form">
+            <input
+              name="mail"
+              class="validate[required,custom[email]]"
+              placeholder="Enter your email..."
+            />
+            <a href="javascript:;" class="btn-rrs"></a>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h4>
+          <a
+            href="/pcb-capability/full-service-pcb-fab.html"
+            >Capability</a
+          >
+        </h4>
+        <ul class="capability list-ul">
+          <li>
+            <a href="/pcb-fab/pcb-prototype.html"
+              >Quickturn PCB Prototype</a
+            >
+          </li>
+          <li>
+            <a
+              href="/pcb-capability/full-service-pcb-fab.html"
+              >Full Feature PCB Manufacturing</a
+            >
+          </li>
+          <li>
+            <a
+              href="/assembly-capability/advanced-pcba.html"
+              >Advanced PCB Assembly</a
+            >
+          </li>
+          <li style="height: 54px">
+            <a
+              href="/electronics-manufacturing/ems-intro.html"
+              style="line-height: 24px"
+              >Electronics Manufacturing <br />
+              Services</a
+            >
+          </li>
+          <li>
+            <a href="/pcb-layout.html"
+              >PCB Layout</a
+            >
+          </li>
+        </ul>
+
+        <h4 style="margin-top: 56px">Follow Us</h4>
+        <ul class="ios">
+          <li>
+            <a
+              class="pcbcart_facebook"
+              href="https://www.facebook.com/PCBCartGlobal/"
+              target="_blank"
+              title="PCBCART_FACEBOOK"
+            ></a>
+          </li>
+          <li>
+            <a
+              class="pcbcart_twitter"
+              href="https://twitter.com/pcbcart"
+              target="_blank"
+              title="PCBCART_TWITTER"
+            ></a>
+          </li>
+          <li>
+            <a
+              class="pcbcart_google"
+              href="https://plus.google.com/112008852569147307428/"
+              target="_blank"
+              title="PCBCART_GOOGLE+"
+            ></a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-3" style="padding-left: 3%">
+        <h4>
+          <a href="/article/list/order-help.html"
+            >Order Help</a
+          >
+        </h4>
+        <ul class="capability list-ul">
+          <li>
+            <a
+              href="/article/content/how-to-order-pcb-fabrication-services.html"
+              >PCB Order Guide</a
+            >
+          </li>
+          <li>
+            <a
+              href="/article/content/how-to-order-pcb-assembly-services.html"
+              >PCB Assembly Order Guide</a
+            >
+          </li>
+          <li>
+            <a
+              href="/article/content/checklist.html"
+              >Pre-order Checklist</a
+            >
+          </li>
+          <li>
+            <a
+              href="/pcb-capability/expedited-service.html"
+              >Lead Time</a
+            >
+          </li>
+          <li>
+            <a href="/support/faq.html">FAQ</a>
+          </li>
+        </ul>
+        <h4 style="margin-top: 80px">Certifications</h4>
+        <ul class="ios clearfloat certifications-ios">
+          <li>
+            <img
+              src="../Home/images/newIndex/iatf-logo.png"
+              title="IATF"
+            />
+          </li>
+          <li>
+            <img
+              src="../Home/images/newIndex/pcb_ios.png"
+              title="IOS 9001"
+            />
+          </li>
+          <li>
+            <img
+              src="../Home/images/newIndex/pcb_ul.png"
+              title="UL"
+            />
+          </li>
+          <li>
+            <img
+              src="../Home/images/newIndex/pcb_pb.png"
+              title="LEAD FREE"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-3 quick-contact">
+        <h4>Quick Contact</h4>
+        <p>
+          Please leave your message below and one of our helpful staff
+          will contact you as soon as possible.
+        </p>
+        <div class="email-subscribe clearfloat">
+          <form id="quickContactForm" class="validate_form">
+            <input
+              id="quick_contact_email"
+              name="quick_contact_email"
+              class="validate[required,custom[email]]"
+              placeholder="Your email address"
+            />
+            <input
+              name="quick_contact_message"
+              id="quick_contact_message"
+              class="validate[required]"
+              placeholder="Message"
+            />
+            <button type="button" class="btn-qcf-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #32383c">
+    <div class="row container" style="margin: 0 auto">
+      <div class="copy-right col-md-12">
+        © 2005-<span class="copyright-year">2025</span> PCBCART All Rights
+        Reserved |
+        <a href="/privacy-policy" target="_blank"
+          >Privacy Policy</a
+        >
+        |
+        <a href="/sitemap" target="_blank"
+          >Sitemap</a
+        >
+        |
+        <a
+          href="/company/cookie-notice.html"
+          target="_blank"
+          >Cookies</a
+        >
+      </div>
+      <!-- <div class="lang-block  col-md-2">
+    <div class="lang-active">
+      <a href="javascript:;"><i class="flag-ico flag-en"></i> English </a>
+    </div>
+    <div class="lang-list">
+      <a href="/home/index/index.html" data-lang="en"><i class="flag-ico flag-en"></i> English</a>
+      <a href="/home/index/index/lang/de.html" data-lang="de"><i class="flag-ico flag-de"></i> Deutschn</a>
+    </div>
+</div> -->
+    </div>
+  </div>
+  <!-- <div class="row is-mob">
+<div class="col-md-12 col-xs-12">
+<div class="col-sm-6 col-xs-6 padd-left">
+  <h4>Contact us</h4>
+  <ul class="contact-us">
+    <li><span class="glyphicon glyphicon-comment" aria-hidden="true"></span> sales@pcbcart.com</li>
+    <li><span class="glyphicon glyphicon-phone-alt" aria-hidden="true"></span> +86-571-87013819</li>
+    <li><span class="glyphicon glyphicon-print" aria-hidden="true"></span> +86-571-87396401</li>
+  </ul>
+</div>
+<div class="col-sm-6 col-xs-6 padd-right">
+  <h4>Certifications</h4>
+  <ul class="ios">
+    <li><img class="img-responsive" src="/Public/Home/images/newIndex/pcb_ios.png" alt="" title="IOS 9001"/></li>
+    <li><img class="img-responsive" src="/Public/Home/images/newIndex/pcb_pb.png" alt="" title="LEAD FREE"/></li>
+    <li><img class="img-responsive" src="/Public/Home/images/newIndex/pcb_ul.png" alt="" title="UL"/></li>
+  </ul>
+</div>
+</div>
+</div> -->
+</div>
+</div>
+
+<script type="text/javascript">
+
+$('.btn-qcf-submit').on("click", function (event) {
+  
+  
+  var _form = $('.btn-qcf-submit').parents('form');
+
+  let email = $("#quick_contact_email").val();
+  let message = $("#quick_contact_message").val();
+  var datas = {'email':email,'message':message};
+  var t = _form.validationEngine('validate');
+
+  console.log(datas);
+  console.log(t);
+  //return false;
+  if(t) {
+    //prevent user from click
+    $(".reveal-modal-bg").show();
+
+    $.ajax({
+        url: '/contactform',
+        type: 'POST',
+        dataType: 'json',
+        data: datas,
+      })
+      .done(function(res) {
+        //remove modal
+        $(".reveal-modal-bg").hide();
+
+        console.log(res)
+        var status = res.status;
+        var msg = res.msg;
+        var messageBox = $('#contactModal').find('.message');
+        var _link = $('#no_contactModal');
+        if(status == false){
+          messageBox.html(msg)
+        }else{
+          messageBox.html('Submit Successfully!')
+          $('#quickContactForm')[0].reset();
+        }
+        _link.trigger('click');
+        
+      })
+    }
+
+  });
+
+</script>
+
+<!-- [end] footer --><!-- pushMessage start -->
+<div id="pushMessage">
+<div class="pushMessage">
+  <div class="pushMessageClose">
+    <div class="pushMessageCloseBox">
+      <span></span>
+    </div>
+  </div>
+  <div class="pushMessageBox" title="click to view details">
+    <div class="pushMessageBoxTitle">
+      <span class="pushMessageBoxTitleMain">Default title</span
+      ><span class="pushMessageBoxTitleSmall">form PCBCart</span>
+    </div>
+    <div class="pushMessageBoxContent">
+      <div class="pushMessageBoxContentMain">
+        <div>default content</div>
+      </div>
+    </div>
+  </div>
+  <div class="pushMessageHeadImage"></div>
+</div>
+</div>
+<!-- pushMessage end-->
+
+<!-- Open layerout -->
+<div id="login-box" class="reveal-modal medium not-mob">
+<div class="modalTable">
+  <form class="login-form" id="form-login">
+    <table>
+      <caption></caption>
+      <tbody>
+        <tr style="margin-bottom: 30px; padding-top: 40px">
+          <td>
+            <label for="">Email</label>
+            <input
+              type="email"
+              name="login"
+              class="validate[required,custom[email]]"
+              placeholder="Email"
+            />
+            <p style="display: none" class="login-error-alert">
+              Please enter your email
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="validate[required,custom[onlyLetterNumber],minSize[6],maxSize[18]]"
+              placeholder="Password"
+              autocomplete="on"
+            />
+            <p style="display: none" class="login-error-alert">
+              Please enter your password
+            </p>
+          </td>
+        </tr>
+        <tr id="login_tr_alert" style="height: 25px">
+          <td
+            style="
+              padding: 0.3em 4.2em;
+              font-size: 12px;
+              color: #f96235;
+              letter-spacing: -1px;
+              display: none;
+              background: #fff;
+            "
+          >
+            Account or password is wrong...
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-top: 0.5em; width: 94%" class="checktd">
+            <!-- <a class="login-btn" onClick="this.blur()">Login</a> -->
+            <div style="width: 50%">
+              <input
+                type="checkbox"
+                name=""
+                id="dropdownCheck"
+                checked=""
+              />
+              <label for="dropdownCheck" style="font-weight: normal"
+                >Remember Me</label
+              >
+            </div>
+            <a
+              class="login-a"
+              href="https://www.pcbcart.com/user/recover_password.html"
+              target="_blank"
+              >Forget?</a
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a
+              href="javascript:void(0)"
+              id="login-box-btn"
+              class="login-btn radius"
+              ><b id="login-txt">Sign in</b
+              ><b id="login-txt-fail">Error,Try agian</b
+              ><img
+                class="loading"
+                alt="pcbcart.com"
+                src="../Home/images/pcb-loading-1.gif"
+            /></a>
+          </td>
+        </tr>
+        <tr>
+          <td
+            style="
+              text-align: center;
+              padding-top: 30px;
+              padding-bottom: 40px;
+            "
+          >
+            Not account?
+            <a
+              class="login-a"
+              href="https://www.pcbcart.com/user/register.html"
+              >Please register.</a
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</div>
+<a class="close-reveal-modal"></a>
+</div>
+<div id="not_right_unit" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <form id="delet_billing_address" class="login-form validate_form">
+    <input type="hidden" class="address_id" name="address_id" value="" />
+    <a
+      style="display: none"
+      id="kto_address_link"
+      data-reveal-id="not_right_unit"
+      data-animation="fade"
+    ></a>
+    <table>
+      <caption class="alert-caption">
+        Notice:
+      </caption>
+      <tbody>
+        <tr>
+          <td>
+            <div class="reveal-alert-box">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="form-center">
+                      <p>
+                        Your current default units inch,Please fill in all
+                        the information again.
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="form-center">
+                      <a
+                        href="javascript:;"
+                        id="kto"
+                        class="btned notok cancle"
+                        >OK</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</div>
+<a class="close-reveal-modal"></a>
+</div>
+<!-- OpenLayerout -->
+<div id="materialModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_materialModal"
+        data-reveal-id="materialModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Only material FR4-High Tg 170C and normal lead
+                          time available for the board with ≥ 3oz finished
+                          copper weight.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- Prototype layer == 4 || 6 || 8 -->
+<div id="prototypeLayerModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_prototypeLayerModal"
+        data-reveal-id="prototypeLayerModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Layer stackup as our default, if not acceptable,
+                          please kindly turn the order to "Standard PCB".
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- standard thicknessm finished board <=0.5mm  -->
+<div id="standardThickModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_standardThickModal"
+        data-reveal-id="standardThickModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Please note that V-scoring could only cut from
+                          one side instead of from both sides when
+                          finished thickness smaller than 0.6mm.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- 标准板，当Material Details结果为“FR4-Halogen-free”和“FR4-Halogen-free”时，给客户提示内容为：The stock of the halogen material is random, normally it will take additional 10-25 working days for material refilling, we'll confirm with you about the specific lead time after order processed.  --><!-- standard thicknessm finished board <=0.5mm  -->
+<div id="standard266" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_standard266"
+        data-reveal-id="standard266"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          The stock of the halogen material is random,
+                          normally it will take additional 10-25 working
+                          days for material refilling, we'll confirm with
+                          you about the specific lead time after order
+                          processed.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!--  prototype thickness finished board <=0.6mm -->
+<div id="prototypeThickModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_prototypeThickModal"
+        data-reveal-id="prototypeThickModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Please note that V-scoring could only cut from
+                          one side instead of from both sides when
+                          finished thickness smaller than 0.7mm.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!--  prototype Layers == 1layer -->
+<div id="prototypeSolderModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_prototypeSolderModal"
+        data-reveal-id="prototypeSolderModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          For 1-layer prototype PCB, we do single-side
+                          soldermask by default. If you need double-sides
+                          soldermask, please leave message for "Special
+                          Requirement Note".
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!--  soldermask Color and silkscreen color not same <=0.6mm -->
+<div id="soldermaskSameModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_soldermaskSameModal"
+        data-reveal-id="soldermaskSameModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          The soldermask color should be different with
+                          the silkscreen color, please modify.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- big gold face -->
+<div id="biggold" class="reveal-modal big not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_biggold"
+        data-reveal-id="biggold"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Additional cost would be charged for the PCB
+                          with gold area covers more than 15%, but the
+                          gold area could only be calculated after file
+                          been checked, hope you can understand.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- deletList -->
+<div id="deletListModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_deletListModal"
+        data-reveal-id="deletListModal"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <h4>Do you want to delete the order?</h4>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center delete-address-box">
+                        <a href="javascript:;" class="btned ok">Delete</a>
+                        <a href="javascript:;" class="btned notok cancle"
+                          >Cancel</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+
+<div id="monthlyNoticeModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_monthlyNoticeModal"
+        data-reveal-id="monthlyNoticeModal"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <h4>
+                          Order deletion is not allowed for monthly
+                          payment customers.Please contact us if you need
+                          help.
+                        </h4>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center delete-address-box">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >Ok</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+
+<!--用户询价修改单位时弹出-->
+<div id="changeUnitModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_changeUnitModal"
+        data-reveal-id="changeUnitModal"
+        data-animation="fade"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p>
+                          Your current Dimension unit was changed. please
+                          go to the
+                          <a
+                            href="https://www.pcbcart.com/profile/modify.html?type=1"
+                            target="_blank"
+                            style="
+                              font-size: 18px;
+                              text-decoration: underline;
+                              color: #00936d;
+                            "
+                            >personal center</a
+                          >, to modify the Dimension unit so that we can
+                          accurately calculate the price.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a
+                          href="https://www.pcbcart.com/profile/modify.html?type=1"
+                          target="_blank"
+                          class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- Email subscrible -->
+<div id="mailModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_mailModal"
+        data-reveal-id="mailModal"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <p class="message">
+                          Thank you for your subscibing!
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center">
+                        <a href="javascript:;" class="btned notok cancle"
+                          >OK</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+<!-- Open layerout -->
+<div id="cart-message-box" class="reveal-modal flat not-mob">
+<a
+  style="display: none"
+  id="no-cart-message-box"
+  data-reveal-id="cart-message-box"
+></a>
+<div class="reveal-modal-main">
+  <div class="reveal-modal-main-content">
+    <em class="main-ico"></em>
+    <p class="big-text main-color">
+      PCB successfully added to your shopping cart
+    </p>
+  </div>
+  <div class="reveal-modal-main-bottom">
+    <a
+      class="cancel"
+      onclick="closeCartMessageModal()"
+      href="javascript:;"
+      >Continue to inquire</a
+    >
+    <a class="confirm" href="https://www.pcbcart.com/cart"
+      >Go to checkout</a
+    >
+  </div>
+</div>
+<a class="close-reveal-modal"></a>
+</div>
+<!-- feedback-->
+<div id="feedback-message-box" class="reveal-modal flat not-mob">
+<a
+  style="display: none"
+  id="no-feedback-message-box"
+  data-reveal-id="feedback-message-box"
+></a>
+<div class="reveal-modal-main reveal-feedback">
+  <div class="reveal-modal-main-content">
+    <em class="feedback-success"></em>
+    <p class="big-text">
+      Thanks for your support! We'll go over your feedback in detail to
+      optimize our service. Once your suggestion is picked up as the most
+      valuable, we'll instantly contact you in email with a $100 coupon
+      contained.
+    </p>
+  </div>
+  <div class="reveal-modal-main-bottom">
+    <span class="timer-box"
+      >After <span class="countdown">10</span>seconds Back Home</span
+    >
+  </div>
+</div>
+<a class="close-reveal-modal"></a>
+</div>
+<!-- unsubscribe -->
+<div id="unsubscribeModal" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no_unsubscribeModal"
+        data-reveal-id="unsubscribeModal"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <h4>Would you like to opt out?</h4>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center delete-address-box">
+                        <a href="javascript:;" class="btned ok">Yes</a>
+                        <a href="javascript:;" class="btned notok cancle"
+                          >Cancel</a
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal"></a>
+</div>
+</div>
+
+<div id="unsubscribe-message-box" class="reveal-modal not-mob" style="padding: 0">
+<div class="modalTable">
+  <div class="modalTable">
+    <form class="login-form validate_form">
+      <a
+        style="display: none"
+        id="no-unsubscribe-message-box"
+        data-reveal-id="unsubscribe-message-box"
+      ></a>
+      <table>
+        <caption class="alert-caption">
+          Notice:
+        </caption>
+        <tbody>
+          <tr>
+            <td>
+              <div class="reveal-alert-box">
+                <table>
+                  <tbody>
+                    <tr>
+                      <td class="form-center">
+                        <h4>
+                          You've opt out from PCBCart's marketing email
+                          sending list.
+                        </h4>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="form-center delete-address-box"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <a class="close-reveal-modal" href="https://www.pcbcart.com/"></a>
+</div>
+</div>
+
+<!-- Quick Contact -->
+<div id="contactModal" class="reveal-modal not-mob" style="padding: 0">
+  <div class="modalTable">
+    <div class="modalTable">
+      <form class="login-form validate_form">
+        <a style="display: none" id="no_contactModal" data-reveal-id="contactModal"></a>
+        <table>
+          <caption class="alert-caption">
+            Notice:
+          </caption>
+          <tbody>
+            <tr>
+              <td>
+                <div class="reveal-alert-box">
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td class="form-center">
+                          <p class="message">
+                            Submit Successfully!
+                          </p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="form-center">
+                          <a href="javascript:;" class="btned notok cancle"
+                            >OK</a
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </div>
+    <a class="close-reveal-modal"></a>
+  </div>
+</div>
+
+<!-- WindowLoad End!!!!!!!!!!!!!! -->
+<script
+type="text/javascript"
+src="../Home/js/dist/vendor.js?v={:time()}"
+></script>
+
+<script type="text/javascript" id="" charset="">
+if (localStorage["gtm.consent.option.enum"]) {
+  var option = localStorage["gtm.consent.option.enum"];
+  if ("granted" === option)
+    dataLayer.push({ event: "update_GTM_consent_granted" });
+  else if ("denied" === option)
+    dataLayer.push({ event: "update_GTM_consent_denied" });
+  else throw Error("invalid consent mode option: " + option);
+}
+document.addEventListener("click", function (a) {
+  var b = a.target.closest(
+    "#cookie-container \x3e div \x3e div.inner-operate \x3e div:nth-child(1)"
+  );
+  null !== b &&
+    (dataLayer.push({ event: "update_GTM_consent_granted" }),
+    (localStorage["gtm.consent.option.enum"] = "granted"),
+    a.currentTarget.close());
+});
+document.addEventListener("click", function (a) {
+  var b = a.target.closest(
+    "#cookie-container \x3e div \x3e div.inner-operate \x3e div:nth-child(1)"
+  );
+  null !== b &&
+    (dataLayer.push({ event: "update_GTM_consent_granted" }),
+    (localStorage["gtm.consent.option.enum"] = "granted"),
+    a.currentTarget.close());
+});
+</script>
+<script src="../Home/js/core/verify.js"></script>
+<script type="text/javascript" src="../Home/js/common/ui.js?v={:time()}"></script>
+<script src="../Home/js/core/swfobject.js"></script>
+<script src="../Home/js/core/web_socket.js"></script>
+<script>
+WEB_SOCKET_SWF_LOCATION = '../Home/js/core/WebSocketMain.swf'
+WEB_SOCKET_DEBUG = true
+</script>
+
+<link
+href="../Home/appstatic/css/app.7e67f6697bc18d59a3c9cdfdf2d8fe6c.css"
+rel="stylesheet"
+/>
+
+<div id="chat-app-container-inner">
+<div class="chat-app-wrapper">
+  <!---->
+  <!---->
+  <div data-v-1ae2ced8="" class="chat-start init">
+    <div data-v-1ae2ced8="" class="all-message-cyc">0</div>
+    <div data-v-1ae2ced8="" class="open"></div>
+    <div data-v-1ae2ced8="" id="chat-app-trigger-btn" class="close"></div>
+  </div>
+</div>
+</div>
+<div id="top-follow" style="display: none"></div>
+<script
+type="text/javascript"
+src="../Home/appstatic/js/manifest.432ab98eb43b3afaa255.js"
+></script>
+<script
+type="text/javascript"
+src="../Home/appstatic/js/vendor.660bba29cecb5ba2e538.js"
+></script>
+<script
+type="text/javascript"
+src="../Home/appstatic/js/app.097ff47a20783b63680c.js"
+></script>
+
+<!-- start google -->
+<script type="text/javascript">
+/*
+(function(i,s,o,g,r,a,m){
+i['GoogleAnalyticsObject']=r;i[r]=i[r]||
+function(){
+  (i[r].q = i[r].q||[])
+  .push(arguments)
+},
+i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-6825127-1', 'auto');
+ga('send', 'pageview');
+*/
+</script>
+<!-- end google  -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript
+><iframe
+  src="https://www.googletagmanager.com/ns.html?id=GTM-TCFBJN"
+  height="0"
+  width="0"
+  style="display: none; visibility: hidden"
+></iframe
+></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script>
+(function (w, d, t, r, u) {
+  var f, n, i;
+  (w[u] = w[u] || []),
+    (f = function () {
+      var o = {
+        ti: "5317284",
+      };
+      (o.q = w[u]), (w[u] = new UET(o)), w[u].push("pageLoad");
+    }),
+    (n = d.createElement(t)),
+    (n.src = r),
+    (n.async = 1),
+    (n.onload = n.onreadystatechange =
+      function () {
+        var s = this.readyState;
+        (s && s !== "loaded" && s !== "complete") ||
+          (f(), (n.onload = n.onreadystatechange = null));
+      }),
+    (i = d.getElementsByTagName(t)[0]),
+    i.parentNode.insertBefore(n, i);
+})(window, document, "script", "//bat.bing.com/bat.js", "uetq");
+</script>
+<noscript>
+<img
+  src="//bat.bing.com/action/0?ti=5317284&Ver=2"
+  height="0"
+  width="0"
+  style="display: none; visibility: hidden"
+/>
+</noscript>
+<!-- End of Bing Code --><!-- Hotjar Tracking Code for http://www.pcbcart.com -->
+
+<div
+id="batBeacon727431647448"
+style="width: 0px; height: 0px; display: none; visibility: hidden"
+>
+<img
+  id="batBeacon180455395170"
+  width="0"
+  height="0"
+  alt=""
+  src="0"
+  style="width: 0px; height: 0px; display: none; visibility: hidden"
+/>
+</div>
+<!-- End of Bing Code --><!-- Hotjar Tracking Code for http://www.pcbcart.com -->
+
+</body>
+
+</html>
+
+	<!-- /底部 -->
+</body>
+</html>
+
+

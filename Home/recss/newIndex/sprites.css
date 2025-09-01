@@ -1,0 +1,104 @@
+.index_cycle_hover, .pcb_ios, .pcb_pb, .pcb_ul, .user_post_reload, .user_post_symbol, .index_cycle, .pcbcart_facebook_hover, .pcbcart_twitter, .pcbcart_twitter_hover, .slider_cycle_ico, .slider_cycle_ico_black, .pcbcart_facebook, .pcbcart_google, .pcbcart_google_hover, .main_menu_arrow, .pcbcart_subscribe, .user_header, .pcb_menu_arrow_top, .shipping_cart_1, .shipping_cart {
+  background: url(../../images/newIndex/sprites.png) no-repeat; }
+
+.index_cycle_hover {
+  background-position: 0 -257px;
+  width: 136px;
+  height: 136px; }
+
+.pcb_ios {
+  background-position: -289px -294px;
+  width: 99px;
+  height: 99px; }
+
+.pcb_pb {
+  background-position: -396px -294px;
+  width: 99px;
+  height: 99px; }
+
+.pcb_ul {
+  background-position: -506px -294px;
+  width: 99px;
+  height: 99px; }
+
+.user_post_reload {
+  background-position: -117px 0;
+  width: 24px;
+  height: 23px; }
+
+.user_post_symbol {
+  background-position: -37px 0;
+  width: 24px;
+  height: 23px; }
+
+.index_cycle {
+  background-position: -144px -257px;
+  width: 136px;
+  height: 136px; }
+
+.pcbcart_facebook_hover {
+  background-position: 0 -82px;
+  width: 26px;
+  height: 26px; }
+
+.pcbcart_twitter {
+  background-position: -35px -49px;
+  width: 26px;
+  height: 26px; }
+
+.pcbcart_google {
+  background-position: -75px -49px;
+  width: 26px;
+  height: 26px; }
+
+.pcbcart_google_hover {
+  background-position: -33px -82px;
+  width: 26px;
+  height: 26px; }
+
+.slider_cycle_ico {
+  background-position: -151px 0;
+  width: 11px;
+  height: 11px; }
+
+.slider_cycle_ico_black {
+  background-position: -170px 0;
+  width: 11px;
+  height: 11px; }
+
+.pcbcart_facebook {
+  background-position: 0 -50px;
+  width: 26px;
+  height: 26px; }
+
+.main_menu_arrow {
+  background-position: 0 0;
+  width: 16px;
+  height: 14px; }
+
+.pcbcart_subscribe {
+  background-position: -197px 0;
+  width: 45px;
+  height: 32px; }
+
+.user_header {
+  background-position: -242px -6px;
+  width: 23px;
+  height: 23px !important; }
+
+.pcb_menu_arrow_top {
+  background-position: -277px -6px;
+  width: 13px;
+  height: 6px; }
+
+.shipping_cart_1 {
+  background-position: -302px 1px;
+  width: 24px;
+  height: 20px; }
+
+.shipping_cart {
+  background-position: -75px 0;
+  width: 25px;
+  height: 22px; }
+
+/*# sourceMappingURL=sprites.css.map */

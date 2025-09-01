@@ -1,0 +1,882 @@
+<extend name="Base/common" />
+
+<block name="body">
+  <title>
+    Electronics Manufacturing Services (EMS) | High-Quality PCB Assembly &
+    Design - PCBCart
+  </title>
+  <meta
+    name="description"
+    content="PCBCart is a trusted global Electronics Manufacturing Services (EMS) provider offering turnkey PCB assembly, rapid prototyping, advanced SMT, and comprehensive electronics design solutions. With a focus on quality, innovation, and compliance, we help OEMs worldwide bring complex electronics to life—faster, smarter, and more reliably."
+  />
+  <meta
+    name="keywords"
+    content="electronics manufacturing services, EMS, PCB assembly, turnkey PCB solutions, SMT services, PCB fabrication, prototype PCB assembly, high-quality electronics manufacturing, contract electronics manufacturing, global EMS provider, design for manufacturability, full-service electronics solutions, OEM electronics manufacturing"
+  />
+  <link rel="stylesheet" type="text/css" href="../Home/css/dist/vendor.css" />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="../Home/css/newIndex/index.css"
+  />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="../Home/css/newIndex/aas-layout.css"
+  />
+  <style>
+    [v-cloak] {
+      display: none;
+    }
+  </style>
+  <div class="aas-contianer" id="app" v-cloak>
+    <div class="banner">
+      <img
+        src="../Home/images/AASLayout/banner.png"
+        alt="PCBCart: Expert Advanced Assembly Solutions Provider"
+      />
+      <div class="aas-mg-col">
+        <p class="banner-title">
+          PCBCart: Expert Advanced Assembly Solutions Provider
+        </p>
+        <p>
+          <img src="../Home/images/AASLayout/li-tip.svg" /><span
+            class="banner-sub-title"
+            >Count on Our Thailand & China Facilities</span
+          >
+        </p>
+        <p>
+          <img src="../Home/images/AASLayout/li-tip.svg" /><span
+            class="banner-sub-title"
+            >Southeast Asia Supply Chain for Cost Efficiency</span
+          >
+        </p>
+        <p>
+          <img src="../Home/images/AASLayout/li-tip.svg" /><span
+            class="banner-sub-title"
+            >Your Reliable End-to-End Assembly Partner</span
+          >
+        </p>
+        <a @click="toSubmit" class="a-to-button">Quote Now</a>
+      </div>
+    </div>
+
+    <div :class="['navbar']" :style="{ width: navbarWidth }">
+      <template v-for="(item, idx) in navList">
+        <!-- 主菜单 -->
+        <div
+          :key="idx"
+          :class="['nav-item', { active: activeMainIndex === idx }]"
+          @click="selectMain(idx)"
+          style="display: inline-block"
+        >
+          {{ item.label }}
+        </div>
+        <!-- && isWideScreen && isFixed, focus: activeMainIndex === idx -->
+      </template>
+    </div>
+
+    <div class="sticky-container">
+      <div class="sub-navbar">
+        <div class="aas-mg-col">
+          <div
+            class="main-title"
+            v-if="navList && navList.length > 0 && activeMainIndex >= 0 && activeMainIndex < navList.length"
+          >
+            {{ navList[activeMainIndex].label }}
+            <span v-html="triangleDownSvg"></span>
+          </div>
+          <div
+            v-for="(sub, subIdx) in navList[activeMainIndex] && navList[activeMainIndex].children || []"
+            :key="subIdx"
+            :class="['sub-nav-item', { active: activeSubIndex[1] === subIdx }]"
+            @click.stop="scrollToSection(activeMainIndex, subIdx)"
+            :ref="activeSubIndex[1] === subIdx ? 'activeSubNav' : null"
+          >
+            {{ sub.label }}
+          </div>
+        </div>
+      </div>
+
+      <div v-if="[-1,0].includes(activeMainIndex)" class="electron">
+        <div class="aas-mg-col">
+          <div class="content">
+            <div>
+              <p class="content-title">
+                Electronics Manufacturing Services We Provide
+              </p>
+              <p class="content-sub-title">
+                PCBCart, a premier full-service EMS company with over 20 years
+                of experience, is headquartered in Singapore and serves clients
+                globally through its cost-effective manufacturing facilities in
+                Thailand and China.
+              </p>
+              <a
+                @click="toSubmit"
+                style="margin-top: 24px; width: fit-content"
+                class="a-to-button"
+                >Get A Quote</a
+              >
+            </div>
+            <img
+              src="../Home/images/AASLayout/electron.png"
+              alt="Electronics Manufacturing Services"
+            />
+          </div>
+        </div>
+      </div>
+
+      <template v-if="[-1,0].includes(activeMainIndex)">
+        <div id="section-0-0" class="full">
+          <div class="aas-mg-col">
+            <p class="content-title">Full-Scale Services</p>
+            <div class="content">
+              <div
+                class="content-item"
+                v-for="(item, index) in fullScaleServices"
+              >
+                <div class="img-container">
+                  <img
+                    :src="`../Home/images/AASLayout/services${index+1}.png`"
+                    :alt="item.alt"
+                  />
+                </div>
+                <div :class="['overlay', {first: index === 0}]"></div>
+                <p class="title">{{item.title}}</p>
+                <p class="sub-title" v-html="item.subTitle"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-0-1" class="process">
+          <div class="aas-mg-col">
+            <p class="content-title">Manufacturing Process</p>
+            <p class="content-sub-title">
+              PCBCart provides low-to-medium volume, high-mix electronic
+              manufacturing services for various industries. Their complex
+              process, including surface mounting, wave soldering, and coating,
+              is tailored to different product needs, managing the entire flow
+              from specification to shipment.
+            </p>
+            <div class="content">
+              <img
+                src="../Home/images/AASLayout/process.png"
+                alt="Manufacturing Process of Electronics Manufacturing Services"
+              />
+              <div class="process-text">
+                <div>
+                  <div class="process-text-blue"></div>
+                  <span>Manual operation</span>
+                </div>
+                <div>
+                  <div class="process-text-red"></div>
+                  <span>Semi-automatic/Automatic operation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-0-2" class="industry">
+          <div class="aas-mg-col">
+            <p class="content-title">Industry PCBCart Serves</p>
+            <p class="content-sub-title">
+              PCBcart provides electronic manufacturing services to product
+              companies across various industries amid significant change. We
+              add value in the following areas:
+            </p>
+            <div class="content">
+              <div>
+                <div class="content-card end-text">
+                  <p class="title">Medical</p>
+                  <p class="sub-title">
+                    Ensuring high-quality standards, streamlined processes, and
+                    industry expertise to facilitate smooth new product
+                    introductions.
+                  </p>
+                </div>
+                <div class="content-card end-text">
+                  <p class="title">IoT and Smart Devices</p>
+                  <p class="sub-title">
+                    Enhancing daily life through wearable technology, IoT,
+                    robotics, and virtual reality, backed by our experienced R&D
+                    team dedicated to creating immersive VR solutions.
+                  </p>
+                </div>
+              </div>
+              <img
+                alt="Industry PCBCart Serves"
+                src="../Home/images/AASLayout/industry.png"
+              />
+              <div>
+                <div class="content-card">
+                  <p class="title">Industrial&Telecom</p>
+                  <p class="sub-title">
+                    Supporting the complete product lifecycle, from initial
+                    specifications to final assembly. Assisting with complex
+                    telecommunications devices and network infrastructure.
+                  </p>
+                </div>
+                <div class="content-card">
+                  <p class="title">Automotive Manufacturing</p>
+                  <p class="sub-title">
+                    Enhancing operational excellence in the automotive industry
+                    through real-time tracking, process automation, and data
+                    integration to improve assembly, reduce downtime, and ensure
+                    product quality.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-0-3" class="featured">
+          <div class="aas-mg-col">
+            <p class="content-title">Featured Customer Success Stories</p>
+            <p class="content-sub-title">
+              PCBCart Delivers End-to-End Manufacturing Excellence, Powering
+              KATVR's VR Innovation
+            </p>
+            <div class="content">
+              <img
+                alt="Featured Customer Success Stories"
+                src="../Home/images/AASLayout/featured.png"
+              />
+              <div class="content-text">
+                <div>
+                  <p class="title">Scenario</p>
+                  <p class="sub-title">
+                    KATVR, a leading innovator in the VR industry, requires a
+                    reliable and comprehensive partner to manufacture and
+                    assemble key components for their cutting-edge VR products.
+                    They need a solution that streamlines the entire process,
+                    from initial design to final product packaging.
+                  </p>
+                </div>
+                <div>
+                  <p class="title">PCBCart Solution</p>
+                  <p class="sub-title">
+                    PCBCart supports KATVR by providing a suite of integrated
+                    services:
+                    <span
+                      >PCB Manufacturing, DFM (Design for Manufacturing),
+                      Components Sourcing, PCB Assembly, Final Product
+                      Boxing</span
+                    >.
+                  </p>
+                </div>
+                <div>
+                  <p class="title">Benefit to KATVR</p>
+                  <p class="sub-title">
+                    By utilizing PCBCart's integrated services, KATVR benefits
+                    from a streamlined and efficient production process, reduced
+                    lead times, ensured quality across all stages, and the
+                    ability to focus on its core innovation in the VR market.
+                    This partnership allows KATVR to bring its advanced VR
+                    products to market faster and more reliably.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template v-if="activeMainIndex === 1">
+        <div class="delivers">
+          <div class="aas-mg-col">
+            <p class="content-sub-title">
+              PCBCart delivers comprehensive Advanced Assembly Solutions,
+              expertly combining high-quality Printed Circuit Board Assembly
+              (PCBA) with meticulous Box Build and final system integration. We
+              expertly manage the entire process, from meticulous component
+              integration within premium enclosures to advanced system
+              integration and rigorous testing, delivering fully realized,
+              market-ready solutions with uncompromising quality.
+            </p>
+            <div class="content">
+              <img alt="Advanced Assembly Solutions" src="../Home/images/AASLayout/delivers-bg.png" />
+            </div>
+          </div>
+        </div>
+
+        <div id="section-1-0" class="pcb-assembly">
+          <div class="aas-mg-col">
+            <p class="content-title">Foundational Excellence: PCB Assembly</p>
+            <p class="content-sub-title">
+              For over twenty years, PCBCart has been delivering superior PCB
+              assembly services to our clients. Whether part of a complete
+              product integration or delivered as standalone PCBs, our
+              assemblies meet the highest industry standards.
+            </p>
+            <div class="content">
+              <div class="title">Core PCBA Capabilities</div>
+              <div class="content-container">
+                <div v-for="item in Capabilities" class="content-item">
+                  <img src="../Home/images/AASLayout/star.svg" />
+                  <p>{{item.title}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-1-1" class="box-assembly">
+          <img
+            class="box-assembly-bg"
+            src="../Home/images/AASLayout/box-assembly-bg.png"
+          />
+          <div class="aas-mg-col">
+            <p class="content-title">
+              Comprehensive System Integration: Box Build Assembly
+            </p>
+            <p class="content-sub-heading">
+              Integrating Expertise in PCB Assembly, Cable Harnessing, and
+              Electromechanical Systems
+            </p>
+            <p class="content-sub-title">
+              PCBCart's core expertise lies in seamlessly integrating diverse
+              subsystems, modules, and components into fully functional,
+              high-performance enclosures. We<br />
+              orchestrate electronics, mechanics, and interconnects into
+              cohesive, robust final products, offering a streamlined pathway to
+              market for your sophisticated equipment.
+            </p>
+            <div class="content">
+              <!-- <div class="tab-header">
+                <div
+                  :class="['tab-header-item', {active: activeTab === 'Services'}]"
+                  @click="changeTabName('Services')"
+                >
+                  <img src="../Home/images/AASLayout/tab1.png" />
+                  <p>Comprehensive Capabilities & Services</p>
+                </div>
+                <div
+                  :class="['tab-header-item', {active: activeTab === 'Process'}]"
+                  @click="changeTabName('Process')"
+                >
+                  <img src="../Home/images/AASLayout/tab2.png" />
+                  <p>Our Disciplined Box Build Process</p>
+                </div>
+                <div
+                  :class="['tab-header-item', {active: activeTab === 'Expertise'}]"
+                  @click="changeTabName('Expertise')"
+                >
+                  <img src="../Home/images/AASLayout/tab3.png" />
+                  <p>Visual Showcase: See Our Expertise in Action</p>
+                </div>
+              </div> -->
+              <div class="tab-body">
+                <div class="tab-content-item assembly-solutions-wrap">
+                  <div class="header-wrap">
+                    <img src="../Home/images/AASLayout/tab1.png" />
+                    <div>
+                      <p class="title">Comprehensive Capabilities & Services</p>
+                      <p class="sub-title">
+                        We offer a full range of box build and final assembly
+                        solutions tailored to your specific needs
+                      </p>
+                    </div>
+                  </div>
+                  <div class="tab-content-item-text">
+                    <div v-for="(item, i) in servicesTabContent">
+                      <div class="img-container">
+                        <img src="../Home/images/AASLayout/cap-bg.png" />
+                      </div>
+                      <p>{{item.title}}</p>
+                      <div>
+                        <div v-for="(jtem, j) in item.children">
+                          <img
+                            class="basic"
+                            :src="`../Home/images/AASLayout/cap-${i}${j}.png`"
+                          />
+                          <img
+                            class="basic-hover"
+                            :src="`../Home/images/AASLayout/cap-${i}${j}-h.png`"
+                          />
+                          <p>{{jtem.title}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-content-item process-wrap">
+                  <div class="header-wrap">
+                    <img src="../Home/images/AASLayout/tab2.png" />
+                    <div>
+                      <p class="title">Our Disciplined Box Build Process</p>
+                      <p class="sub-title">
+                        We follow a meticulous process to ensure quality and
+                        consistency
+                      </p>
+                    </div>
+                  </div>
+                  <div class="process-container">
+                    <div
+                      v-for="(item, index) in processTabContent"
+                      @mouseenter="handleMouseEnter(index)"
+                      :class="[`process-container-item process-container-item-${index}`, {
+                        active: index === processTabActiveIndex
+                      }]"
+                    >
+                      <div class="num">{{index+1}}</div>
+                      <div class="text">
+                        <p class="title">{{item.title}}</p>
+                        <!-- <p class="sub-title">{{item.subTitle}}</p> -->
+                      </div>
+                    </div>
+                  </div>
+                  <div class="current-tab">
+                    <p>
+                      <img
+                        :src="`../Home/images/AASLayout/process${processTabActiveIndex}.png`"
+                      />
+                      <span class="title"
+                        >{{processTabContent[processTabActiveIndex].title}}</span
+                      >
+                    </p>
+                    <p class="sub-title">
+                      {{processTabContent[processTabActiveIndex].subTitle}}
+                    </p>
+                  </div>
+                </div>
+                <div class="tab-content-item expertise-wrap">
+                  <div class="header-wrap">
+                    <img src="../Home/images/AASLayout/tab3.png" />
+                    <div>
+                      <p class="title">
+                        Visual Showcase: See Our Expertise in Action
+                      </p>
+                      <p class="sub-title">User Case in VR Industry KATVR</p>
+                    </div>
+                  </div>
+                  <div class="expertise-container">
+                    <img alt="User Case in VR Industry KATVR - 1" src="../Home/images/AASLayout/expertise1.png" />
+                    <img alt="User Case in VR Industry KATVR - 2" src="../Home/images/AASLayout/expertise2.png" />
+                    <img alt="User Case in VR Industry KATVR - 3" src="../Home/images/AASLayout/expertise3.png" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-1-2" class="pcb-partner">
+          <div class="aas-mg-col">
+            <p class="content-title">
+              Why Partner with PCBCart for Advanced Assembly Solutions?
+            </p>
+            <p class="content-sub-title">
+              Selecting the right manufacturing partner is crucial for success.
+              PCBCart provides compelling advantages when your project<br />
+              demands both high-quality PCBA and expert Box Build integration:
+            </p>
+            <div class="content">
+              <div
+                v-for="(item, index) in partnerTabContent"
+                class="content-item"
+              >
+                <div class="content-item-opacity1">
+                  <img :src="`../Home/images/AASLayout/partner${index}.png`" />
+                  <p class="title">{{item.title}}</p>
+                </div>
+                <div class="content-item-opacity0">
+                  <p class="title">{{item.title}}</p>
+                  <p class="sub-title">{{item.subTitle}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-1-3" class="pcb-form">
+          <div class="aas-mg-col">
+            <div class="text-container">
+              <p class="title">
+                Initiate Your Advanced Assembly Project with PCBCart
+              </p>
+              <p class="sub-title">
+                Contact our experts now for a tailored <br />PCBA and
+                <span>Box Build</span> proposal.
+              </p>
+              <img src="../Home/images/AASLayout/form.png" />
+            </div>
+            <div class="form-container">
+              <form @submit.prevent="handleSubmit" class="form">
+                <div class="form-row">
+                  <div class="form-col">
+                    <label>First name</label>
+                    <input v-model="form.firstName" type="text" />
+                    <small v-if="errors.firstName" class="error"
+                      >{{ errors.firstName }}</small
+                    >
+                  </div>
+                  <div class="form-col">
+                    <label>Last name</label>
+                    <input v-model="form.lastName" type="text" />
+                    <small v-if="errors.lastName" class="error"
+                      >{{ errors.lastName }}</small
+                    >
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-col">
+                    <label>Email Address <span>*</span></label>
+                    <input
+                      @blur="validateField('email')"
+                      v-model="form.email"
+                      :class="{ error: errors.email }"
+                      type="text"
+                    />
+                    <small v-if="errors.email" class="error"
+                      >{{ errors.email }}</small
+                    >
+                  </div>
+                  <div class="form-col">
+                    <label>Company</label>
+                    <input v-model="form.company" type="text" />
+                    <small v-if="errors.company" class="error"
+                      >{{ errors.company }}</small
+                    >
+                  </div>
+                </div>
+
+                <div class="form-col" style="margin-bottom: 20px">
+                  <label>Message <span>*</span></label>
+                  <textarea
+                    @blur="validateField('message')"
+                    v-model="form.message"
+                    maxlength="500"
+                    :class="{ error: errors.message }"
+                  ></textarea>
+                  <small v-if="errors.message" class="error"
+                    >{{ errors.message }}</small
+                  >
+                </div>
+
+                <label>Attachment</label>
+
+                <div style="margin-top: 10px" class="file-list">
+                  <div
+                    v-for="(file, index) in uploadedFiles"
+                    :key="index"
+                    :class="`file-item ${file.success ? 'success': 'dangger'}`"
+                  >
+                    <i class="file-icon">📄</i>
+                    <span class="file-name">{{ file.info }}</span>
+                    <button
+                      class="delete-btn"
+                      @click.prevent="removeFile(index)"
+                    >
+                      ✖
+                    </button>
+                  </div>
+
+                  <div
+                    v-if="currentFile.status"
+                    :class="[`file-item`,{
+                    uploading: currentFile.progress !== 100
+                  }]"
+                  >
+                    <i class="file-icon">📄</i>
+                    <span class="file-name">{{ currentFile.info }}</span>
+                    <button class="delete-btn">✖</button>
+                    <div class="progress">
+                      <div
+                        :style="{
+                        width: currentFile.progress + '%'
+                      }"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style="margin-top: 4px"
+                  :class="[`upload-wrapper`, {
+                    disabled: uploadedFiles.length === 3
+                  }]"
+                  @click="triggerFileInput"
+                >
+                  <span class="upload-label">
+                    <template>
+                      <img src="../Home/images/AASLayout/upload.svg" />
+                      Upload
+                    </template>
+                  </span>
+
+                  <input
+                    type="file"
+                    id="fileInput"
+                    ref="fileInput"
+                    accept=".csv,.xlsx,.xls,.zip,.rar,.pdf"
+                    @change="handleFileChange"
+                  />
+                </div>
+
+                <p class="tip">
+                  Supplementary files can be zip, rar, xls, csv, or pdf, with a
+                  maximum of 3 allowed.
+                </p>
+
+                <button type="submit" class="submit-btn">Submit</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template v-if="activeMainIndex === 2">
+        <div id="section-2" class="testing">
+          <div class="aas-mg-col">
+            <div class="content">
+              <div>
+                <p class="content-sub-title">
+                  Testing and inspection play a vital role in Electronics
+                  Manufacturing Services (EMS) by ensuring product reliability,
+                  performance, and adherence to industry standards. Through
+                  rigorous testing and defect detection, manufacturers can
+                  prevent costly errors, ensure safety compliance, and avoid
+                  legal or financial risks.
+                </p>
+                <img :src="`../Home/images/AASLayout/solutions1.png`" alt="The Role of Testing and Inspection in Electronic Manufacturing Services (EMS)" />
+              </div>
+              <div>
+                <img :src="`../Home/images/AASLayout/solutions2.png`" alt="Other Roles of Testing and Inspection in the Production Process" />
+                <p class="content-sub-title">
+                  Beyond quality control, these processes offer insights that
+                  help refine production, cut waste, and boost overall
+                  efficiency. This not only enhances product quality but also
+                  strengthens customer trust, builds brand reputation, and keeps
+                  manufacturers competitive in a fast-changing tech market.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-2-0" class="capabilities">
+          <div class="aas-mg-col">
+            <p class="content-title">Our Capabilities</p>
+            <div class="content">
+              <div class="content-item" v-for="(item, index) in capabilities">
+                <img
+                  :src="`../Home/images/AASLayout/capabilities-bg${index}.png`"
+                  :alt="item.title"
+                />
+                <p class="title">{{ item.title }}</p>
+                <p class="sub-title">{{ item.subTitle }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-2-1" class="manufacturing">
+          <!-- <div class="aas-mg-col">
+            <p class="content-title">Manufacturing Process</p>
+            <div class="content">
+              <div
+                :class="[{
+                  'content-item': index !== 13
+                }, item.class]"
+                v-for="(item, index) in manufacturing"
+              >
+                <div class="title">
+                  <p v-if="item.title">{{item.title}}</p>
+                  <template v-else>
+                    <div>{{item.title1}}</div>
+                    <p>{{item.title2}}</p>
+                  </template>
+                </div>
+                <div class="sub-title">{{item.subTitle}}</div>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="aas-mg-col">
+            <p class="content-title">Manufacturing Process</p>
+            <div class="content">
+              <div class="content-item" v-for="(item, index) in manufacturing1">
+                <div class="num">{{index+1}}</div>
+                <div class="title">
+                  <p>{{item.title}}</p>
+                </div>
+                <div class="sub-title">{{item.subTitle}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template v-if="activeMainIndex === 3">
+        <div class="quality">
+          <div class="aas-mg-col">
+            <div class="quality-title">
+              <p class="content-title">
+                Quality control is integral to our EMS production process
+              </p>
+              <p class="content-sub-title">
+                From the initial DFM review to material inspections and
+                prototype testing, we ensure every step is optimized for
+                efficiency and free of defects.
+              </p>
+              <ul>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />Incoming Quality Control (IQC)
+                </li>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />Solder Paste Inspection (SPI)
+                </li>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />Pre-Reflow Inspection (AOI)
+                </li>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />Functional Testing (FCT)
+                </li>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />System-Level Testing (SLT)
+                </li>
+                <li>
+                  <img
+                    src="../Home/images/AASLayout/icon.svg"
+                    alt="icon"
+                  />Final quality control (FQC)
+                </li>
+              </ul>
+              <a @click="toSubmit" class="a-to-button">Sumbit Your Quote</a>
+            </div>
+            <div class="content">
+              <div class="img-container">
+                <img
+                  :src="`../Home/images/AASLayout/quality1.png`"
+                  alt="Quality control is integral to our EMS production process - 1"
+                />
+                <img
+                  :src="`../Home/images/AASLayout/quality2.png`"
+                  alt="Quality control is integral to our EMS production process - 2"
+                />
+              </div>
+              <img
+                :src="`../Home/images/AASLayout/quality.png`"
+                alt="Quality control is integral to our EMS production process - 3"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="section-3-0" class="considerations">
+          <div class="aas-mg-col">
+            <p class="content-title">8 Key Considerations</p>
+            <div class="content">
+              <div v-for="(item, index) in considerations">
+                <div class="img-title-content">
+                  <img
+                    :src="`../Home/images/AASLayout/key${index}.svg`"
+                    :alt="item.alt"
+                  />
+                  <p :class="['title', {last: index === 7}]">
+                    {{ item.title }}
+                  </p>
+                </div>
+                <p class="sub-title">{{ item.subTitle }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-3-1" class="certifications">
+          <div class="aas-mg-col">
+            <p class="content-title">Certifications</p>
+            <div class="content">
+              <img
+                :src="`../Home/images/AASLayout/certificate-en.jpg`"
+                alt="IATF 16949:2016 Registration Certificate"
+              />
+              <img
+                :src="`../Home/images/AASLayout/certificate-zh.jpg`"
+                alt="ISO 9001:2015 Certificate"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="section-3-2" class="rigorous">
+          <div class="aas-mg-col">
+            <div class="content">
+              <div class="content-text">
+                <p class="content-title">
+                  Every PCBA and electro-mechanical assembly undergoes one or
+                  more of the following.
+                </p>
+                <img
+                  :src="`../Home/images/AASLayout/rigorous.png`"
+                  alt="Every PCBA and electro-mechanical assembly undergoes one or more of the following."
+                />
+              </div>
+
+              <div class="content-table">
+                <div v-for="item in rigorous">
+                  <p>{{item.title}}</p>
+                  <img src="../Home/images/AASLayout/icon.svg" alt="icon" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="../Home/js/core/jquery.min.js"></script>
+  <script type="text/javascript" src="../Home/js/core/jquery.form.js"></script>
+  <script type="text/javascript" src="../Home/js/core/lodash.min.js"></script>
+  <script
+    type="text/javascript"
+    src="../Home/js/core/jquery.jqprint-0.3.js"
+    defer
+  ></script>
+  <script type="text/javascript" src="../Home/js/core/localStorage.js"></script>
+  <script type="text/javascript" src="../Home/js/core/vue.js"></script>
+  <script type="text/javascript" src="../Home/js/core/formdata.min.js"></script>
+  <script type="text/javascript" src="../Home/js/core/countries.js"></script>
+  <script type="text/javascript">
+    autoPiexlScreen();
+    $(window).resize(function (event) {
+      autoPiexlScreen();
+    });
+
+    function autoPiexlScreen() {
+      var $box = $("#small-screen-box");
+      $(".cart-shop").removeAttr("style");
+      if ($(window).width() <= 480) {
+        $box.width(830).addClass("isSmallScreen");
+      } else if ($(window).width() > 480 && $(window).width() < 1580) {
+        $box.width($(window).width() - 350).addClass("isSmallScreen");
+      } else {
+        $box.width(1200).removeClass("isSmallScreen");
+      }
+    }
+  </script>
+  <script
+    type="text/javascript"
+    src="../Home/js/common/aas_layout_vue.js"
+  ></script>
+</block>
